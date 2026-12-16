@@ -1,5 +1,5 @@
 // Tests of the real API image with a local website and a stand-in AI provider.
-// Build the image first: docker compose build api
+// Build the images first: docker compose build
 package containers
 
 import (
@@ -253,6 +253,48 @@ func TestFirstCrawlEventIsQuick(t *testing.T) {
 	t.Logf("first crawl event: p50 %v, p95 %v", times[9], p95)
 	if p95 > 200*time.Millisecond {
 		t.Errorf("p95 is %v, want at most 200 ms", p95)
+	}
+}
+
+// When the API is down, nginx would log each failed request with the visitor's address and question.
+func TestWebsiteLogsNothingPrivate(t *testing.T) {
+	image := os.Getenv("WEB_IMAGE")
+	if image == "" {
+		image = "hybrid-search-engine-web"
+	}
+	c, err := testcontainers.Run(t.Context(), image,
+		testcontainers.WithExposedPorts("8080/tcp"),
+		// Connections to this address fail at once.
+		testcontainers.WithHostConfigModifier(func(h *container.HostConfig) { h.ExtraHosts = []string{"api:255.255.255.255"} }),
+		testcontainers.WithWaitStrategy(wait.ForHTTP("/").WithStartupTimeout(time.Minute)),
+	)
+	testcontainers.CleanupContainer(t, c)
+	if err != nil {
+		t.Fatal(err)
+	}
+	address, err := c.PortEndpoint(t.Context(), "8080/tcp", "http")
+	if err != nil {
+		t.Fatal(err)
+	}
+	res, err := http.Get(address + "/v1/search?q=private-question")
+	if err != nil {
+		t.Fatal(err)
+	}
+	res.Body.Close()
+	if res.StatusCode != http.StatusBadGateway {
+		t.Errorf("status %d, want 502", res.StatusCode)
+	}
+	logs, err := c.Logs(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer logs.Close()
+	all, err := io.ReadAll(logs)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(all), "private-question") || strings.Contains(string(all), "client:") {
+		t.Errorf("the log holds a question or an address:\n%s", all)
 	}
 }
 

@@ -46,7 +46,7 @@ export function Quality({ go }: { go(next: Partial<Address>): void }) {
     <main className="page">
       <h1>Combined search ties with keyword search here</h1>
       <p className="lead">
-        We wrote {results.questions} test questions, noted which pages answer them, and scored each method once. A score of 1
+        Each method answered {results.questions} test questions and was scored once. A score of 1
         means the best pages came first every time. A score of 0 means they never reached the first ten.
       </p>
       <div className="scores">
@@ -76,6 +76,7 @@ export function Quality({ go }: { go(next: Partial<Address>): void }) {
           <li>Settings were chosen on a separate set of questions. These {results.questions} were scored once, after that.</li>
           <li>The score is nDCG over the first ten pages, searching {results.passages.toLocaleString("en")} passages.</li>
           <li>MiniLM is a widely used, slower meaning model. It is here for comparison and is not part of this search engine.</li>
+          <li>An AI assistant wrote the questions and chose the pages that answer them. No person has checked them.</li>
           <li>{results.questions} questions are few. Small differences between methods may be chance.</li>
         </ul>
       </section>

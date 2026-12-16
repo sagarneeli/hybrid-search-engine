@@ -70,7 +70,7 @@ export function Answer({ query, results, setHighlights, goTo }: Props) {
         {notice && <p>{notice}</p>}
       </div>
       {state === "done" && sentences.length > 0 && (
-        <p className="note">Written by AI. Its numbers and code words were found in the sources it names, but it can still misread them. Check the sources.</p>
+        <p className="note">Written by AI. Its numbers and most code words were checked against the sources it names, but it can still misread them. Check the sources.</p>
       )}
       {state === "done" && sentences.length === 0 && <button type="button" className="link" onClick={ask}>Ask again</button>}
     </section>

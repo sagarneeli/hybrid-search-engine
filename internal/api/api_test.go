@@ -248,6 +248,35 @@ func TestMetrics(t *testing.T) {
 	}
 }
 
+// stuck is a visitor who asks for a page and never reads it.
+type stuck struct {
+	http.ResponseWriter
+	writing chan struct{}
+	release chan struct{}
+	once    sync.Once
+}
+
+func (s *stuck) Write(b []byte) (int, error) {
+	s.once.Do(func() { close(s.writing) })
+	<-s.release
+	return len(b), nil
+}
+
+func TestSlowMetricsReaderDoesNotHoldUpOthers(t *testing.T) {
+	h := New(config(t))
+	slow := &stuck{ResponseWriter: httptest.NewRecorder(), writing: make(chan struct{}), release: make(chan struct{})}
+	defer close(slow.release)
+	go h.ServeHTTP(slow, httptest.NewRequest("GET", "/metrics", nil))
+	<-slow.writing
+	done := make(chan struct{})
+	go func() { get(h, "/v1/search?q=memory"); close(done) }()
+	select {
+	case <-done:
+	case <-time.After(5 * time.Second):
+		t.Error("a search waited for the slow reader")
+	}
+}
+
 func TestHealth(t *testing.T) {
 	var body map[string]any
 	w := get(New(config(t)), "/healthz")

@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useState, type FormEvent } from "react";
+import { useEffect, useReducer, useRef, useState, type FormEvent } from "react";
 import { after, base, Problem, request } from "../api";
 import { siteName, sites } from "../sites";
 import type { Address } from "../state/address";
@@ -14,6 +14,8 @@ function Begin({ go }: { go: Go }) {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
   const chosen = Object.values(seeds).filter(Boolean);
+  const here = useRef(true);
+  useEffect(() => { here.current = true; return () => { here.current = false; }; }, []);
 
   async function start(e: FormEvent) {
     e.preventDefault();
@@ -22,7 +24,9 @@ function Begin({ go }: { go: Go }) {
     setProblem("");
     try {
       const { id } = await (await request("/v1/crawls", { method: "POST", body: JSON.stringify({ seeds: chosen }) })).json() as { id: string };
-      go({ crawl: id });
+      if (here.current) go({ crawl: id });
+      // The visitor went elsewhere while a sleeping server woke, so nobody will watch this crawl.
+      else await request(`/v1/crawls/${encodeURIComponent(id)}`, { method: "DELETE" });
     } catch (error) {
       setProblem(error instanceof Problem ? error.message + after(error.wait) : "Something went wrong on this page. Please try again.");
       setBusy(false);

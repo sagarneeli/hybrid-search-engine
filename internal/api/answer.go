@@ -7,6 +7,9 @@ import (
 )
 
 func (s *server) answer(w http.ResponseWriter, r *http.Request) {
+	if !s.maySearch(w, r) {
+		return
+	}
 	var body struct{ Question, Mode, Site, Crawl string }
 	if !read(w, r, &body) {
 		return

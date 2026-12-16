@@ -16,7 +16,7 @@ class Source extends EventTarget {
 }
 
 const calls: [string, RequestInit | undefined][] = [];
-let start: () => Response;
+let start: () => Response | Promise<Response>;
 beforeEach(() => {
   calls.length = 0;
   start = () => json({ id: "ABC", place: 0 }, 202);
@@ -86,4 +86,17 @@ test("a second crawl too soon says when to come back", async () => {
   render(<App />);
   await userEvent.click(screen.getByRole("button", { name: "Start the crawl" }));
   expect(await screen.findByText(/one crawl every 10 minutes.*7 minutes/i)).toBeTruthy();
+});
+
+test("leaving while a crawl starts keeps the new page and stops the crawl", async () => {
+  let answer = (_: Response) => {};
+  start = () => new Promise<Response>((resolve) => { answer = resolve; });
+  render(<App />);
+  const user = userEvent.setup();
+  await user.click(screen.getByRole("button", { name: "Start the crawl" }));
+  await user.click(screen.getByRole("link", { name: "Search" }));
+  await user.type(screen.getByRole("searchbox"), "goroutines{Enter}");
+  await act(async () => answer(json({ id: "ABC", place: 0 }, 202)));
+  await waitFor(() => expect(calls.at(-1)).toMatchObject(["/v1/crawls/ABC", { method: "DELETE" }]));
+  expect(location.pathname + location.search).toBe("/?q=goroutines");
 });

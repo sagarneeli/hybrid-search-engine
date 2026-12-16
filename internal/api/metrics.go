@@ -1,6 +1,7 @@
 package api
 
 import (
+	"bytes"
 	"fmt"
 	"maps"
 	"net/http"
@@ -78,9 +79,15 @@ func (m *metrics) stages(t search.Timing) {
 }
 
 func (m *metrics) serve(w http.ResponseWriter, _ *http.Request) {
+	w.Header().Set("Content-Type", "text/plain; version=0.0.4")
+	w.Write(m.text())
+}
+
+// text holds the lock that every request needs, so it must not wait for a visitor.
+func (m *metrics) text() []byte {
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	w.Header().Set("Content-Type", "text/plain; version=0.0.4")
+	w := new(bytes.Buffer)
 	fmt.Fprintln(w, "# TYPE hse_requests_total counter")
 	for _, k := range slices.SortedFunc(maps.Keys(m.requests), func(a, b requestKey) int {
 		return slices.Compare([]string{a.route, a.status}, []string{b.route, b.status})
@@ -104,6 +111,7 @@ func (m *metrics) serve(w http.ResponseWriter, _ *http.Request) {
 	}
 	show("hse_request_seconds", "route", m.times)
 	show("hse_search_stage_seconds", "stage", m.stage)
+	return w.Bytes()
 }
 
 // recorder remembers the status. Unwrap lets streams flush through it.

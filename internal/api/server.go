@@ -111,8 +111,13 @@ type searchReply struct {
 	Results []search.Result `json:"results"`
 }
 
+// maySearch runs before anything that searches, because searching is the costly part.
+func (s *server) maySearch(w http.ResponseWriter, r *http.Request) bool {
+	return s.within(w, r, s.searches, "too_many_searches", "You have searched a lot in the last minute. Please wait a little.")
+}
+
 func (s *server) search(w http.ResponseWriter, r *http.Request) {
-	if !s.within(w, r, s.searches, "too_many_searches", "You have searched a lot in the last minute. Please wait a little.") {
+	if !s.maySearch(w, r) {
 		return
 	}
 	query := r.URL.Query()

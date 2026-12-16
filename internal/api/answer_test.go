@@ -85,6 +85,26 @@ func TestAnswerErrorsAndLimit(t *testing.T) {
 	}
 }
 
+func TestAnswersCountAsSearches(t *testing.T) {
+	url, h := answerServer(t, func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusTooManyRequests) })
+	var last string
+	for range 70 {
+		res := call(t, "POST", url+"/v1/answer", `{"question":"memory"}`, "cf-connecting-ip", "203.0.113.8")
+		if res.StatusCode != http.StatusOK {
+			last = errorOf(t, res)
+		} else {
+			events(t, res)
+		}
+	}
+	if last != "429 too_many_searches" {
+		t.Errorf("request 70 got %s", last)
+	}
+	// A refused request must not cost a search.
+	if m := get(h, "/metrics").Body.String(); !strings.Contains(m, `hse_search_stage_seconds_count{stage="keyword"} 60`) {
+		t.Error("more than 60 searches ran")
+	}
+}
+
 func TestLeavingAnAnswerStopsTheModel(t *testing.T) {
 	left := make(chan struct{})
 	url, _ := answerServer(t, func(w http.ResponseWriter, r *http.Request) {

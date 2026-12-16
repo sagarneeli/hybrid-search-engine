@@ -42,7 +42,7 @@ export function App() {
         : address.view === "missing" ? <main><div className="notice"><h1>There is no such page</h1><p><a href="/" onClick={(e) => visit(e, "search")}>Go to search</a></p></div></main>
         : address.view === "crawl" ? <Crawl id={address.crawl} go={go} /> : <Quality go={go} />}
       <footer>
-        <p>Each result names its site and license. Searches are not logged.</p>
+        <p>Each result names its site and license. This app does not log searches.</p>
         <p>Made by Sagar Neeli: <a href="https://github.com/sagarneeli/hybrid-search-engine">code on GitHub</a>, <a href="https://www.linkedin.com/in/sagarneeli/">LinkedIn</a></p>
       </footer>
     </>
