@@ -101,6 +101,15 @@ test("saved examples fill the wait while the server wakes", async () => {
   expect(screen.queryByText(/server is starting/i)).toBeNull();
 }, 10_000);
 
+test("a typed question offers the index while the server wakes", async () => {
+  search = () => new Promise(() => {});
+  const user = open("/?q=something+nobody+saved&mode=keyword&site=go");
+  expect(await screen.findByText(/pick an example/i, {}, { timeout: 4000 })).toBeTruthy();
+  await user.click(screen.getByRole("link", { name: /data races/i }));
+  expect(location.search).toBe("?q=how+do+I+detect+data+races");
+  expect(await screen.findByText(/saved on/i, {}, { timeout: 4000 })).toBeTruthy();
+}, 10_000);
+
 test.each([
   ["no results", () => json({ mode: "hybrid", results: [] }), /nothing found/i],
   ["limit", () => json({ error: { code: "too_many_searches", message: "You have searched a lot." } }, 429, { "Retry-After": "20" }), /searched a lot.*20 seconds/i],

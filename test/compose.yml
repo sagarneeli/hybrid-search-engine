@@ -1,0 +1,20 @@
+# Adds the test website, so browser and speed tests never contact a real site or AI provider:
+# docker compose -f docker-compose.yml -f test/compose.yml up --build --wait
+services:
+  site:
+    build:
+      context: .
+      target: testsite
+    read_only: true
+    cap_drop: [ALL]
+    networks: [internal]
+
+  api:
+    depends_on: [site]
+    environment:
+      CRAWL_HOSTS: site:8000
+      OPENROUTER_URL: http://site:8000/ai
+      OPENROUTER_API_KEY: test
+      ANSWER_DAILY_LIMIT: "100000"
+      # Lets each test be its own visitor.
+      VISITOR_HEADER: X-Test-Visitor

@@ -1,0 +1,15 @@
+*
+!go.mod
+!go.sum
+!cmd
+!internal
+!test/site
+!scripts
+!NOTICE
+!data/index.bin
+!eval
+!web
+**/node_modules
+**/dist
+**/test-results
+**/.env*

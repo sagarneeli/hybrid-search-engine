@@ -46,11 +46,13 @@ test("start, watch, then search only these pages", async () => {
   Source.last.send({ seq: 2, type: "page", worker: 3, url, title: "A Guide to the Go Garbage Collector" });
   expect(within(screen.getByRole("region", { name: "Pages read" })).getByRole("link", { name: /garbage collector/i })).toHaveProperty("href", url);
   Source.last.send({ seq: 3, type: "finished", reason: "every page was read" });
+  expect(screen.getByRole("heading", { level: 1, name: "Finished: every page was read" })).toBeTruthy();
   expect(Source.last.readyState).toBe(2);
 
   await user.click(screen.getByRole("button", { name: /search these pages/i }));
   expect(location.pathname + location.search).toBe("/?crawl=ABC");
   expect(screen.getByText(/only the pages of your crawl/i)).toBeTruthy();
+  expect(screen.getByRole("heading", { level: 1 })).toBeTruthy();
   await user.type(screen.getByRole("searchbox"), "heap{Enter}");
   await screen.findByRole("list", { name: "Results" });
   expect(calls.at(-1)![0]).toBe("/v1/search?q=heap&mode=hybrid&crawl=ABC");
@@ -74,7 +76,7 @@ test("waiting in line and stopping", async () => {
   history.replaceState(null, "", "/crawl?crawl=Q");
   render(<App />);
   Source.last.send({ seq: 1, type: "queued", place: 2 });
-  expect(screen.getByText(/2 crawls.*before yours/i)).toBeTruthy();
+  expect(screen.getByRole("heading", { name: /2 crawls.*before yours/i })).toBeTruthy();
   await userEvent.click(screen.getByRole("button", { name: "Stop" }));
   expect(calls[0]).toMatchObject(["/v1/crawls/Q", { method: "DELETE" }]);
 });

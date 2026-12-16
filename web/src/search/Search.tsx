@@ -55,11 +55,12 @@ export function Search({ address, go }: { address: Address; go(next: Partial<Add
     return () => { clearTimeout(slow); call.abort(); setWaking(false); };
   }, [q, mode, site, crawl, tries]);
 
-  if (!q) return <main>{crawl ? <p className="wait">Type what you want to find. Pages are kept for 30 minutes after a crawl.</p> : <Start go={go} />}</main>;
+  if (!q) return <main>{crawl ? <><h1 className="sr">Search your crawl</h1><p className="wait">Type what you want to find. Pages are kept for 30 minutes after a crawl.</p></> : <Start go={go} />}</main>;
   const key = JSON.stringify([q, site, crawl]);
   // Saved results cover combined search over all sites only.
   const example = waking && mode === "hybrid" && !site && !crawl ? saved?.results[q] : undefined;
   const current = found?.key === key ? found : undefined;
+  const offer = waking && saved && !example && !current && !crawl;
   return (
     <main aria-busy={loading}>
       <h1 className="sr">Results for {q}</h1>
@@ -67,7 +68,7 @@ export function Search({ address, go }: { address: Address; go(next: Partial<Add
         {waking && (
           <p className="notice">
             The server is starting. It sleeps when nobody visits, and takes up to a minute to wake.
-            {example && <> Until then, here are results saved on {saved!.saved}.</>}
+            {example ? <> Until then, here are results saved on {saved!.saved}.</> : offer && <> Until then, pick an example from the index.</>}
           </p>
         )}
         {loading && !waking && !current && <p className="wait">Searching…</p>}
@@ -82,6 +83,7 @@ export function Search({ address, go }: { address: Address; go(next: Partial<Add
         : current && (current.results.length
           ? <List key={`${key} ${current.mode}`} address={address} results={current.results} shown={current.mode} before={current.before} live />
           : <Nothing address={address} go={go} />)}
+      {offer && <Start go={(next) => go({ mode: "hybrid", site: "", ...next })} />}
     </main>
   );
 }

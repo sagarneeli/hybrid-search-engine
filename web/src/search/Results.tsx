@@ -39,11 +39,13 @@ interface EntryProps { result: Result; index: number; mode: Mode; moved?: number
 
 function Entry({ result: r, index, mode, moved, highlight, open, toggle, wide }: EntryProps) {
   const [whole, setWhole] = useState(false);
+  // The icon stays with the last word, so it never sits alone on a line.
+  const last = r.title.lastIndexOf(" ") + 1, start = r.title.slice(0, last), end = r.title.slice(last);
   return (
     <li className={open && wide ? "entry chosen" : "entry"}>
       <div className="entry-line">
         <h2 id={`result-${index + 1}`} tabIndex={-1}>
-          <a href={r.url} target="_blank" rel="noreferrer">{r.title}<ExternalLink aria-label="(opens in a new tab)" size={14} /></a>
+          <a href={r.url} target="_blank" rel="noreferrer">{start}<span className="end">{end}<ExternalLink aria-label="(opens in a new tab)" size={14} /></span></a>
         </h2>
         <span className="leader" aria-hidden />
         <button type="button" className="locators" aria-expanded={wide ? undefined : open} aria-pressed={wide ? open : undefined} onClick={toggle}>

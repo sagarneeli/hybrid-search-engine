@@ -77,7 +77,7 @@ function Watch({ id, go }: { id: string; go: Go }) {
   }, [path]);
 
   const stop = () => request(path, { method: "DELETE" }).catch((e: Problem) => setProblem(e.message));
-  const again = <button type="button" className="plain" onClick={() => go({ crawl: "" })}>Start another crawl</button>;
+  const again = <button type="button" className="plain" key="again" onClick={() => go({ crawl: "" })}>Start another crawl</button>;
   if (link === "over") {
     return <main className="page"><div className="notice"><p>This crawl is over. Its pages are kept for 30 minutes.</p></div>{again}</main>;
   }
@@ -85,11 +85,13 @@ function Watch({ id, go }: { id: string; go: Go }) {
   return (
     <main className="page">
       <div className="crawl-top">
-        <h1 role="status">{title(crawl)}</h1>
+        <h1>{title(crawl)}</h1>
+        {/* Apart from the heading, because a status inside it would leave the heading without a name. */}
+        <p className="sr" role="status">{title(crawl)}</p>
         {done && crawl.pages.length > 0 && (
           <button type="button" className="primary" onClick={() => go({ view: "search", q: "", mode: "hybrid", site: "", crawl: id })}>Search these pages</button>
         )}
-        {done ? again : <button type="button" className="plain" onClick={stop}>Stop</button>}
+        {done ? again : <button type="button" className="plain" key="stop" onClick={stop}>Stop</button>}
       </div>
       {link === "lost" && <p className="notice" role="alert">Connection lost. Trying again. The crawl goes on without you.</p>}
       {problem && <p className="notice" role="alert">{problem}</p>}
