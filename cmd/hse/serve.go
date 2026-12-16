@@ -7,12 +7,18 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
+	"net/url"
 	"os"
+	"slices"
 	"strings"
 	"time"
 
 	"github.com/sagarneeli/hybrid-search-engine/internal/api"
+	"github.com/sagarneeli/hybrid-search-engine/internal/fetch"
+	"github.com/sagarneeli/hybrid-search-engine/internal/live"
+	"github.com/sagarneeli/hybrid-search-engine/internal/meaning"
 	"github.com/sagarneeli/hybrid-search-engine/internal/search"
+	"github.com/sagarneeli/hybrid-search-engine/internal/sites"
 )
 
 // version is set when the image is built.
@@ -62,7 +68,7 @@ func serveCommand(ctx context.Context, args []string) error {
 	server := &http.Server{
 		Addr: ":" + port(),
 		Handler: api.New(api.Config{
-			Index: index, Version: version, Log: log,
+			Index: index, Version: version, Log: log, Live: crawls(ctx, index.Model()),
 			Origins:       list("ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:4173"),
 			VisitorHeader: os.Getenv("VISITOR_HEADER"),
 		}),
@@ -86,6 +92,31 @@ func serveCommand(ctx context.Context, args []string) error {
 		return err
 	}
 	return nil
+}
+
+// crawls prepares live crawls of the approved sites. CRAWL_HOSTS replaces them with test sites, which may be local.
+func crawls(ctx context.Context, model *meaning.Compact) *live.Manager {
+	options := fetch.Options{
+		MinDelay: time.Second, HomePage: os.Getenv("CRAWLER_HOME"),
+		Keep: time.Hour, KeepBytes: 24 << 20,
+	}
+	start := func(address string) bool { return sites.IsStart(sites.All, address) }
+	scope := func(address string) bool {
+		_, ok := sites.Find(sites.All, address)
+		return ok
+	}
+	for _, s := range sites.All {
+		options.Hosts = append(options.Hosts, s.Host)
+	}
+	if test := list("CRAWL_HOSTS", ""); len(test) > 0 {
+		options.Hosts, options.AllowPrivate, options.MinDelay = test, true, 100*time.Millisecond
+		scope = func(address string) bool {
+			u, err := url.Parse(address)
+			return err == nil && slices.Contains(test, u.Host)
+		}
+		start = scope
+	}
+	return live.New(ctx, live.Config{Client: fetch.New(options), Start: start, Scope: scope, Model: model, Limits: live.Limits})
 }
 
 // healthcheckCommand lets a container without a shell check itself.

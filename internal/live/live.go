@@ -20,6 +20,7 @@ var (
 	ErrBusy    = errors.New("too many crawls are waiting")
 	ErrSeeds   = errors.New("choose one to five approved start pages")
 	ErrUnknown = errors.New("there is no such crawl")
+	ErrRunning = errors.New("the crawl is still running")
 )
 
 // TooSoonError says how long a visitor must wait before another crawl.
@@ -148,11 +149,8 @@ func (m *Manager) run(j *job) {
 			defer m.mu.Unlock()
 			m.add(j, e)
 		})
-		var index *search.Index
-		if len(pages) > 0 {
-			m.Gate.Wait(ctx)
-			index = search.Build(pages, m.Model, search.Defaults)
-		}
+		m.Gate.Wait(ctx)
+		index := search.Build(pages, m.Model, search.Defaults)
 		m.mu.Lock()
 		defer m.mu.Unlock()
 		j.index = index
@@ -205,6 +203,7 @@ func (m *Manager) Stop(id string) {
 func (m *Manager) stop(j *job) {
 	if i := slices.Index(m.queue, j); i >= 0 {
 		m.queue = slices.Delete(m.queue, i, i+1)
+		j.index = search.Build(nil, m.Model, search.Defaults)
 		m.finish(j, crawl.Event{Type: "finished", Reason: "the crawl was stopped"})
 		m.places()
 		return
@@ -259,15 +258,18 @@ func (m *Manager) Events(ctx context.Context, id string, after int) (<-chan craw
 	return out, nil
 }
 
-// Index returns the pages of a finished crawl, ready to search.
-func (m *Manager) Index(id string) (*search.Index, bool) {
+// Index returns the pages of a finished crawl, ready to search. It may be empty.
+func (m *Manager) Index(id string) (*search.Index, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	j := m.crawls[id]
-	if j == nil || j.index == nil {
-		return nil, false
+	switch {
+	case j == nil:
+		return nil, ErrUnknown
+	case j.ended.IsZero():
+		return nil, ErrRunning
 	}
-	return j.index, true
+	return j.index, nil
 }
 
 // sweep stops crawls that nobody watches and forgets old ones.

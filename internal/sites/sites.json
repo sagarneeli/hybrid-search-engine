@@ -19,6 +19,20 @@
     "exclude": [
       "/doc/codewalk/",
       "/doc/devel/weekly"
+    ],
+    "starts": [
+      {
+        "name": "Effective Go",
+        "url": "https://go.dev/doc/effective_go"
+      },
+      {
+        "name": "The garbage collector",
+        "url": "https://go.dev/doc/gc-guide"
+      },
+      {
+        "name": "Databases",
+        "url": "https://go.dev/doc/database/"
+      }
     ]
   },
   {
@@ -37,6 +51,20 @@
     "exclude": [
       "/_print/",
       "/docs/reference/generated/"
+    ],
+    "starts": [
+      {
+        "name": "Pods",
+        "url": "https://kubernetes.io/docs/concepts/workloads/pods/"
+      },
+      {
+        "name": "Services and networking",
+        "url": "https://kubernetes.io/docs/concepts/services-networking/"
+      },
+      {
+        "name": "Storage",
+        "url": "https://kubernetes.io/docs/concepts/storage/"
+      }
     ]
   },
   {
@@ -53,6 +81,20 @@
     "licenseUrl": "https://www.postgresql.org/about/licence/",
     "exclude": [
       "/bookindex.html"
+    ],
+    "starts": [
+      {
+        "name": "Indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes.html"
+      },
+      {
+        "name": "Concurrency control",
+        "url": "https://www.postgresql.org/docs/current/mvcc.html"
+      },
+      {
+        "name": "Performance tips",
+        "url": "https://www.postgresql.org/docs/current/performance-tips.html"
+      }
     ]
   },
   {
@@ -73,7 +115,21 @@
       "https://docs.python.org/3/contents.html"
     ],
     "license": "PSF License 2",
-    "licenseUrl": "https://docs.python.org/3/license.html"
+    "licenseUrl": "https://docs.python.org/3/license.html",
+    "starts": [
+      {
+        "name": "asyncio",
+        "url": "https://docs.python.org/3/library/asyncio.html"
+      },
+      {
+        "name": "The tutorial",
+        "url": "https://docs.python.org/3/tutorial/index.html"
+      },
+      {
+        "name": "How-to guides",
+        "url": "https://docs.python.org/3/howto/index.html"
+      }
+    ]
   },
   {
     "id": "rust",
@@ -99,6 +155,20 @@
       "https://doc.rust-lang.org/cargo/toc.html"
     ],
     "license": "MIT or Apache 2.0",
-    "licenseUrl": "https://www.rust-lang.org/policies/licenses"
+    "licenseUrl": "https://www.rust-lang.org/policies/licenses",
+    "starts": [
+      {
+        "name": "Ownership",
+        "url": "https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html"
+      },
+      {
+        "name": "Concurrency",
+        "url": "https://doc.rust-lang.org/book/ch16-00-concurrency.html"
+      },
+      {
+        "name": "Cargo guide",
+        "url": "https://doc.rust-lang.org/cargo/guide/index.html"
+      }
+    ]
   }
 ]

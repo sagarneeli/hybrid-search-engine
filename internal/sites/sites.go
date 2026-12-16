@@ -14,11 +14,18 @@ type Site struct {
 	Name string `json:"name"`
 	Host string `json:"host"`
 	// Scope lists how approved paths begin, and Exclude what they may not contain.
-	Scope      []string `json:"scope"`
-	Exclude    []string `json:"exclude"`
-	Seeds      []string `json:"seeds"`
-	License    string   `json:"license"`
-	LicenseURL string   `json:"licenseUrl"`
+	Scope   []string `json:"scope"`
+	Exclude []string `json:"exclude"`
+	Seeds   []string `json:"seeds"`
+	// Starts are the pages where a visitor's crawl may begin.
+	Starts     []Start `json:"starts"`
+	License    string  `json:"license"`
+	LicenseURL string  `json:"licenseUrl"`
+}
+
+type Start struct {
+	Name string `json:"name"`
+	URL  string `json:"url"`
 }
 
 //go:embed sites.json
@@ -45,6 +52,13 @@ func Find(all []Site, address string) (Site, bool) {
 		}
 	}
 	return Site{}, false
+}
+
+// IsStart says whether a visitor's crawl may begin at an address.
+func IsStart(all []Site, address string) bool {
+	return slices.ContainsFunc(all, func(s Site) bool {
+		return slices.ContainsFunc(s.Starts, func(p Start) bool { return p.URL == address })
+	})
 }
 
 func matches(list []string, path string, match func(path, part string) bool) bool {

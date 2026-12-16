@@ -3,6 +3,7 @@ package api
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"log/slog"
 	"net/http"
@@ -11,6 +12,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/sagarneeli/hybrid-search-engine/internal/live"
 	"github.com/sagarneeli/hybrid-search-engine/internal/search"
 	"github.com/sagarneeli/hybrid-search-engine/internal/sites"
 )
@@ -28,6 +30,8 @@ type Config struct {
 	// VisitorHeader is set by the host in front of the server. Empty means the connection's own address.
 	VisitorHeader string
 	Log           *slog.Logger
+	// Live runs crawls that visitors start.
+	Live *live.Manager
 	// Now replaces the clock in tests.
 	Now func() time.Time
 }
@@ -50,6 +54,11 @@ func New(c Config) http.Handler {
 	handle("GET", "/healthz", s.health)
 	handle("GET", "/metrics", s.metrics.serve)
 	handle("GET", "/v1/search", s.search)
+	if c.Live != nil {
+		handle("POST", "/v1/crawls", s.startCrawl)
+		handle("GET", "/v1/crawls/{id}/events", s.watchCrawl)
+		handle("DELETE", "/v1/crawls/{id}", s.stopCrawl)
+	}
 	// The address may hold anything, so it is recorded only as "other".
 	mux.Handle("/", s.watch("other", http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		fail(w, http.StatusNotFound, "not_found", "There is nothing at this address.")
@@ -117,7 +126,14 @@ func (s *server) search(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, "site_unknown", "That site is not part of this search.")
 		return
 	}
-	results, timing := s.Index.Search(q, mode, site, maxResults)
+	index, ok := s.chosenIndex(w, query.Get("crawl"))
+	if !ok {
+		return
+	}
+	if s.Live != nil {
+		defer s.Live.Gate.Enter()()
+	}
+	results, timing := index.Search(q, mode, site, maxResults)
 	if results == nil {
 		results = []search.Result{}
 	}
@@ -125,6 +141,25 @@ func (s *server) search(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Server-Timing", fmt.Sprintf("keyword;dur=%.3f, meaning;dur=%.3f, fuse;dur=%.3f",
 		ms(timing.Keyword), ms(timing.Meaning), ms(timing.Fuse)))
 	reply(w, searchReply{mode, results})
+}
+
+// chosenIndex is the main index, or the pages of one visitor's crawl.
+func (s *server) chosenIndex(w http.ResponseWriter, crawl string) (*search.Index, bool) {
+	if crawl == "" {
+		return s.Index, true
+	}
+	if s.Live == nil {
+		crawlUnknown(w)
+		return nil, false
+	}
+	index, err := s.Live.Index(crawl)
+	switch {
+	case errors.Is(err, live.ErrRunning):
+		fail(w, http.StatusConflict, "crawl_running", "This crawl is still running. You can search its pages when it ends.")
+	case err != nil:
+		crawlUnknown(w)
+	}
+	return index, err == nil
 }
 
 // question checks the text a visitor typed.

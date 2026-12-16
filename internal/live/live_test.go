@@ -119,9 +119,9 @@ func TestCrawlThenSearch(t *testing.T) {
 	if last.Type != "finished" || last.Reason != "the page limit was reached" {
 		t.Errorf("ended with %+v", last)
 	}
-	x, ok := m.Index(id)
-	if !ok || x.Pages() != 4 {
-		t.Fatalf("no index of 4 pages: %v", ok)
+	x, err := m.Index(id)
+	if err != nil || x.Pages() != 4 {
+		t.Fatalf("no index of 4 pages: %v", err)
 	}
 	if got, _ := x.Search("where do zebras live", search.Hybrid, "", 5); len(got) == 0 || !strings.HasPrefix(got[0].URL, site) {
 		t.Errorf("got %+v", got)
@@ -245,12 +245,12 @@ func TestExpiry(t *testing.T) {
 	all(t, m, id, 0)
 	now.advance(29 * time.Minute)
 	m.sweep()
-	if _, ok := m.Index(id); !ok {
+	if _, err := m.Index(id); err != nil {
 		t.Error("gone before 30 minutes")
 	}
 	now.advance(2 * time.Minute)
 	m.sweep()
-	if _, ok := m.Index(id); ok {
+	if _, err := m.Index(id); !errors.Is(err, ErrUnknown) {
 		t.Error("still there after 30 minutes")
 	}
 	if _, err := m.Events(t.Context(), id, 0); !errors.Is(err, ErrUnknown) {

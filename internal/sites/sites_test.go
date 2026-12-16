@@ -29,3 +29,19 @@ func TestFind(t *testing.T) {
 		}
 	}
 }
+
+func TestStarts(t *testing.T) {
+	for _, s := range All {
+		if len(s.Starts) == 0 {
+			t.Errorf("%s has no start pages", s.ID)
+		}
+		for _, p := range s.Starts {
+			if found, ok := Find(All, p.URL); !ok || found.ID != s.ID || p.Name == "" || !IsStart(All, p.URL) {
+				t.Errorf("%s is not a usable start page of %s", p.URL, s.ID)
+			}
+		}
+	}
+	if IsStart(All, "https://go.dev/doc/") || IsStart(All, "") {
+		t.Error("a page outside the list was accepted")
+	}
+}
