@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"hash/crc32"
 	"io"
+	"time"
 
 	"github.com/sagarneeli/hybrid-search-engine/internal/keyword"
 	"github.com/sagarneeli/hybrid-search-engine/internal/meaning"
@@ -22,6 +23,7 @@ var table = crc32.MakeTable(crc32.Castagnoli)
 var errDamaged = errors.New("the index file is damaged")
 
 type contents struct {
+	Crawled  time.Time
 	Sources  []source
 	Passages []passage
 	Words    keyword.Data
@@ -31,7 +33,7 @@ type contents struct {
 
 func (x *Index) Save(w io.Writer) error {
 	var body bytes.Buffer
-	if err := gob.NewEncoder(&body).Encode(contents{x.sources, x.passages, x.words.Data(), x.model.Data(), x.vectors.Data()}); err != nil {
+	if err := gob.NewEncoder(&body).Encode(contents{x.crawled, x.sources, x.passages, x.words.Data(), x.model.Data(), x.vectors.Data()}); err != nil {
 		return err
 	}
 	out := bufio.NewWriter(w)
@@ -61,7 +63,7 @@ func Open(r io.Reader) (*Index, error) {
 	if err != nil || sum.Sum32() != binary.LittleEndian.Uint32(head[len(fileName):]) {
 		return nil, errDamaged
 	}
-	x := &Index{sources: c.Sources, passages: c.Passages}
+	x := &Index{sources: c.Sources, passages: c.Passages, crawled: c.Crawled, id: fmt.Sprintf("%08x", sum.Sum32())}
 	if x.words, err = keyword.FromData(c.Words); err != nil {
 		return nil, err
 	}

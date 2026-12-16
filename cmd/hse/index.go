@@ -31,7 +31,13 @@ func indexCommand(_ context.Context, args []string) error {
 	if err != nil {
 		return err
 	}
-	x := search.Build(pages, m.Compact(modelSize), search.Defaults)
+	crawled, err := sites.LoadManifest(*from)
+	if err != nil {
+		return err
+	}
+	options := search.Defaults
+	options.Crawled = crawled.Crawled
+	x := search.Build(pages, m.Compact(modelSize), options)
 	f, err := os.Create(*out)
 	if err != nil {
 		return err

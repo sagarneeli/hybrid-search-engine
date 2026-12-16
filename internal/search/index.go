@@ -34,6 +34,8 @@ type Options struct {
 	Keyword keyword.Options
 	// PassageWords is about how long each passage is.
 	PassageWords int
+	// Crawled is when the pages were read.
+	Crawled time.Time
 }
 
 var Defaults = Options{
@@ -48,6 +50,8 @@ type Index struct {
 	words    *keyword.Index
 	model    *meaning.Compact
 	vectors  *meaning.Vectors
+	crawled  time.Time
+	id       string
 }
 
 type source struct {
@@ -90,7 +94,7 @@ type MeaningPart struct {
 type Timing struct{ Keyword, Meaning, Fuse time.Duration }
 
 func Build(pages []page.Page, m *meaning.Compact, o Options) *Index {
-	x := &Index{model: m, vectors: meaning.NewVectors(m.Dims())}
+	x := &Index{model: m, vectors: meaning.NewVectors(m.Dims()), crawled: o.Crawled}
 	var docs []keyword.Doc
 	for _, p := range pages {
 		s, _ := sites.Find(sites.All, p.URL)
@@ -124,8 +128,13 @@ func (x *Index) Texts() iter.Seq2[string, string] {
 
 func meaningText(title, headings, text string) string { return title + "\n" + headings + "\n" + text }
 
-func (x *Index) Passages() int { return len(x.passages) }
-func (x *Index) Pages() int    { return len(x.sources) }
+func (x *Index) Passages() int           { return len(x.passages) }
+func (x *Index) Crawled() time.Time      { return x.crawled }
+func (x *Index) Model() *meaning.Compact { return x.model }
+
+// ID changes whenever the index file does. It is empty for an index that was not saved.
+func (x *Index) ID() string { return x.id }
+func (x *Index) Pages() int { return len(x.sources) }
 
 // Search returns up to n passages. Site limits them to one site, and is empty for all.
 func (x *Index) Search(query string, mode Mode, site string, n int) ([]Result, Timing) {

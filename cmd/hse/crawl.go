@@ -2,11 +2,9 @@ package main
 
 import (
 	"context"
-	"encoding/json"
 	"flag"
 	"fmt"
 	"os"
-	"path/filepath"
 	"strings"
 	"time"
 
@@ -15,12 +13,6 @@ import (
 	"github.com/sagarneeli/hybrid-search-engine/internal/page"
 	"github.com/sagarneeli/hybrid-search-engine/internal/sites"
 )
-
-// manifest records where saved pages came from.
-type manifest struct {
-	Crawled time.Time      `json:"crawled"`
-	Pages   map[string]int `json:"pages"`
-}
 
 func crawlCommand(ctx context.Context, args []string) error {
 	flags := flag.NewFlagSet("crawl", flag.ExitOnError)
@@ -55,7 +47,7 @@ func crawlCommand(ctx context.Context, args []string) error {
 	if err != nil {
 		return err
 	}
-	m := manifest{Crawled: started.UTC().Truncate(time.Second), Pages: map[string]int{}}
+	m := sites.Manifest{Crawled: started.UTC().Truncate(time.Second), Pages: map[string]int{}}
 	bySite := map[string][]page.Page{}
 	for _, p := range pages {
 		// These pages only list links.
@@ -74,10 +66,6 @@ func crawlCommand(ctx context.Context, args []string) error {
 			return err
 		}
 	}
-	text, err := json.MarshalIndent(m, "", "  ")
-	if err != nil {
-		return err
-	}
 	fmt.Printf("saved %v in %v\n", m.Pages, time.Since(started).Round(time.Second))
-	return os.WriteFile(filepath.Join(*out, "manifest.json"), append(text, '\n'), 0o644)
+	return sites.SaveManifest(*out, m)
 }

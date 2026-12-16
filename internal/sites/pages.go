@@ -7,9 +7,33 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"time"
 
 	"github.com/sagarneeli/hybrid-search-engine/internal/page"
 )
+
+// Manifest records where saved pages came from.
+type Manifest struct {
+	Crawled time.Time      `json:"crawled"`
+	Pages   map[string]int `json:"pages"`
+}
+
+func SaveManifest(dir string, m Manifest) error {
+	text, err := json.MarshalIndent(m, "", "  ")
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(filepath.Join(dir, "manifest.json"), append(text, '\n'), 0o644)
+}
+
+func LoadManifest(dir string) (Manifest, error) {
+	var m Manifest
+	text, err := os.ReadFile(filepath.Join(dir, "manifest.json"))
+	if err != nil {
+		return m, err
+	}
+	return m, json.Unmarshal(text, &m)
+}
 
 // SavePages writes one site's pages, one JSON object on each line.
 func SavePages(dir, id string, pages []page.Page) error {
