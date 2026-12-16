@@ -10,9 +10,12 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"runtime"
 	"slices"
+	"time"
 
 	"github.com/sagarneeli/hybrid-search-engine/eval"
+	"github.com/sagarneeli/hybrid-search-engine/internal/keyword"
 	"github.com/sagarneeli/hybrid-search-engine/internal/meaning"
 	"github.com/sagarneeli/hybrid-search-engine/internal/search"
 	"github.com/sagarneeli/hybrid-search-engine/internal/sites"
@@ -32,11 +35,14 @@ func main() {
 	reference := flag.String("reference", "", "ranked pages from another model, as JSON")
 	out := flag.String("out", "", "write results as JSON to this file")
 	dump := flag.String("dump", "", "write every passage as JSON lines to this file, for another model to rank")
+	speed := flag.Bool("speed", false, "time every question on one processor")
 	flag.Parse()
 
 	var err error
 	if *dump != "" {
 		err = dumpPassages(*index, *dump)
+	} else if *speed {
+		err = timeSearches(*index)
 	} else if *tune {
 		err = compare(*pages, *model)
 	} else {
@@ -73,11 +79,17 @@ type setting struct {
 	options search.Options
 }
 
-// settings changes one thing at a time from the defaults, so each effect is visible.
+// first holds the values chosen before any measurement. search.Defaults holds the ones chosen with this list.
+var first = search.Options{
+	Keyword:      keyword.Options{K1: 1.2, B: 0.75, TitleBoost: 2, HeadingBoost: 2, Shards: 1},
+	PassageWords: 200,
+}
+
+// settings changes one thing at a time from the first values, so each effect is visible.
 func settings() []setting {
-	out := []setting{{"defaults", 256, search.Defaults}}
+	out := []setting{{"first values", 256, first}}
 	add := func(name string, change func(*setting)) {
-		s := setting{name, 256, search.Defaults}
+		s := setting{name, 256, first}
 		change(&s)
 		out = append(out, s)
 	}
@@ -95,6 +107,15 @@ func settings() []setting {
 	for _, dims := range []int{128, 512} {
 		add(fmt.Sprintf("%d numbers per vector", dims), func(s *setting) { s.dims = dims })
 	}
+	// The best boosts again, with longer passages to stay under 40,000 of them.
+	for _, words := range []int{240, 300} {
+		add(fmt.Sprintf("title x4, headings x3, %d-word passages", words), func(s *setting) {
+			s.options.Keyword.TitleBoost, s.options.Keyword.HeadingBoost, s.options.PassageWords = 4, 3, words
+		})
+	}
+	add("title x6, headings x4, 300-word passages", func(s *setting) {
+		s.options.Keyword.TitleBoost, s.options.Keyword.HeadingBoost, s.options.PassageWords = 6, 4, 300
+	})
 	return out
 }
 
@@ -164,12 +185,7 @@ func report(indexPath, half, referencePath, out string) error {
 	if err != nil {
 		return err
 	}
-	f, err := os.Open(indexPath)
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-	x, err := search.Open(f)
+	x, err := open(indexPath)
 	if err != nil {
 		return err
 	}
@@ -236,13 +252,44 @@ func report(indexPath, half, referencePath, out string) error {
 	return os.WriteFile(out, append(text, '\n'), 0o644)
 }
 
-func dumpPassages(indexPath, out string) error {
-	f, err := os.Open(indexPath)
+func open(path string) (*search.Index, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	return search.Open(f)
+}
+
+// timeSearches reports how long a search keeps one processor busy.
+func timeSearches(path string) error {
+	x, err := open(path)
 	if err != nil {
 		return err
 	}
-	defer f.Close()
-	x, err := search.Open(f)
+	all, err := eval.Questions()
+	if err != nil {
+		return err
+	}
+	runtime.GOMAXPROCS(1)
+	var took []float64
+	for range 21 {
+		for _, q := range all {
+			start := time.Now()
+			x.Search(q.Text, search.Hybrid, "", 20)
+			took = append(took, float64(time.Since(start).Microseconds())/1000)
+		}
+	}
+	// The first round warms the caches.
+	took = took[len(all):]
+	slices.Sort(took)
+	at := func(share float64) float64 { return took[int(share*float64(len(took)-1))] }
+	fmt.Printf("%d searches over %d passages: p50 %.2f ms, p95 %.2f ms, p99 %.2f ms\n", len(took), x.Passages(), at(0.5), at(0.95), at(0.99))
+	return nil
+}
+
+func dumpPassages(indexPath, out string) error {
+	x, err := open(indexPath)
 	if err != nil {
 		return err
 	}

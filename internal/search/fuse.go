@@ -8,10 +8,10 @@ import (
 // steadiness is the usual constant in reciprocal rank fusion. It keeps a first place from winning alone.
 const steadiness = 60
 
-// fused is one passage with its place in each list, counted from 1. Zero means it was not found.
+// fused is one page with its place in each list, counted from 1. Zero means it was not found.
 type fused struct {
-	passage, byWord, byMeaning int
-	score                      float64
+	page, byWord, byMeaning int
+	score                   float64
 }
 
 // share is what a place in one list adds to the combined score.
@@ -26,12 +26,12 @@ func share(rank int) float64 {
 func fuse(byWord, byMeaning []int) []fused {
 	at := map[int]int{}
 	var out []fused
-	find := func(passage int) *fused {
-		i, ok := at[passage]
+	find := func(page int) *fused {
+		i, ok := at[page]
 		if !ok {
 			i = len(out)
-			at[passage] = i
-			out = append(out, fused{passage: passage})
+			at[page] = i
+			out = append(out, fused{page: page})
 		}
 		return &out[i]
 	}
@@ -45,7 +45,7 @@ func fuse(byWord, byMeaning []int) []fused {
 		out[i].score = share(out[i].byWord) + share(out[i].byMeaning)
 	}
 	slices.SortFunc(out, func(a, b fused) int {
-		return cmp.Or(cmp.Compare(b.score, a.score), cmp.Compare(a.passage, b.passage))
+		return cmp.Or(cmp.Compare(b.score, a.score), cmp.Compare(a.page, b.page))
 	})
 	return out
 }

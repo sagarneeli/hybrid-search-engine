@@ -1,6 +1,5 @@
 # Ranks the same passages with all-MiniLM-L6-v2, for comparison only. See eval/README.md.
 import json, sys
-from collections import Counter
 import numpy as np
 from fastembed import TextEmbedding
 
@@ -17,12 +16,12 @@ def embed(texts):
 vectors = embed([p["text"] for p in passages])
 ranked = {}
 for q, scores in zip(questions, embed([q["text"] for q in questions]) @ vectors.T):
-    seen, urls = Counter(), []
+    seen, urls = set(), []
     for i in np.argsort(-scores, kind="stable"):
         url = passages[i]["url"]
-        # The same limit as the search itself: three passages from one page.
-        if seen[url] < 3:
-            seen[url] += 1
+        # The same rule as the search itself: each page once.
+        if url not in seen:
+            seen.add(url)
             urls.append(url)
         if len(urls) == 20:
             break

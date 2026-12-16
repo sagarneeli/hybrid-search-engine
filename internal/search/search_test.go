@@ -78,11 +78,11 @@ func simple(url, title string, texts ...string) page.Page {
 
 func TestFusionByHand(t *testing.T) {
 	got := fuse([]int{7, 5}, []int{5, 9})
-	if len(got) != 3 || got[0].passage != 5 || math.Abs(got[0].score-(1.0/62+1.0/61)) > 1e-12 {
+	if len(got) != 3 || got[0].page != 5 || math.Abs(got[0].score-(1.0/62+1.0/61)) > 1e-12 {
 		t.Fatalf("got %+v", got)
 	}
 	// 7 is first by keyword, and 9 is second by meaning.
-	if got[1].passage != 7 || got[2].passage != 9 || got[1].score != 1.0/61 || got[2].score != 1.0/62 {
+	if got[1].page != 7 || got[2].page != 9 || got[1].score != 1.0/61 || got[2].score != 1.0/62 {
 		t.Errorf("got %+v", got)
 	}
 }
@@ -199,26 +199,49 @@ func TestSiteFilter(t *testing.T) {
 	}
 }
 
-func TestOnePageDoesNotFillTheList(t *testing.T) {
+func TestEachPageAppearsOnce(t *testing.T) {
 	texts := make([]string, 150)
 	for i := range texts {
 		texts[i] = fmt.Sprintf("memory memory limits described in short form as part %d", i)
 	}
 	pages := []page.Page{simple("https://go.dev/doc/big", "Memory limits", texts...)}
-	for i := range 20 {
+	for i := range 30 {
 		pages = append(pages, simple(fmt.Sprintf("https://go.dev/doc/%d", i), "Small", "a small page about memory and several other things too"))
 	}
 	x := build(t, pages...)
 	for _, mode := range modes {
 		got, _ := x.Search("memory limits", mode, "", 20)
-		big := 0
+		seen := map[string]bool{}
 		for _, r := range got {
-			if r.URL == "https://go.dev/doc/big" {
-				big++
+			if seen[r.URL] {
+				t.Errorf("%s: %s appears again", mode, r.URL)
 			}
+			seen[r.URL] = true
 		}
-		if big == 0 || big > 3 || len(got) != 20 {
-			t.Errorf("%s: %d of %d results are from one page", mode, big, len(got))
+		if len(got) != 20 || got[0].URL != "https://go.dev/doc/big" {
+			t.Errorf("%s: %d results, the first is %s", mode, len(got), got[0].URL)
+		}
+	}
+}
+
+// The two methods often like different sections of the right page. Their votes must still add up.
+func TestDifferentSectionsOfOnePageAddUp(t *testing.T) {
+	x := build(t,
+		simple("https://go.dev/doc/both", "Guide", "The OOMKilled reason is printed by the status command here.", "A program that uses too much memory is stopped."),
+		simple("https://go.dev/doc/word", "Other", "OOMKilled OOMKilled appears in this list of many reasons."),
+		simple("https://go.dev/doc/none", "Third", "Colours of the rainbow are listed in this short section."),
+	)
+	got, _ := x.Search("OOMKilled because a program uses too much memory", Hybrid, "", 5)
+	r := got[0]
+	if r.URL != "https://go.dev/doc/both" || r.Keyword == nil || r.Meaning == nil {
+		t.Fatalf("got %+v", r)
+	}
+	if math.Abs(r.Score-share(r.Keyword.Rank)-share(r.Meaning.Rank)) > 1e-12 {
+		t.Errorf("score %v from ranks %d and %d", r.Score, r.Keyword.Rank, r.Meaning.Rank)
+	}
+	for _, part := range []Section{r.Keyword.Section, r.Meaning.Section} {
+		if len(part.Headings) != 1 || !strings.HasPrefix(part.Headings[0], "Part ") {
+			t.Errorf("the matching section is not named: %+v", part)
 		}
 	}
 }
