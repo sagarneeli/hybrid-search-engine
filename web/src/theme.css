@@ -191,6 +191,7 @@ mark { background: color-mix(in srgb, var(--marker) 55%, transparent); color: in
 .crawl { display: grid; gap: 2rem; }
 .crawl > * { min-inline-size: 0; }
 .workers li { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.5rem; padding-block: 0.4rem; border-block-end: 1px solid var(--line); font-size: 0.875rem; block-size: 3.4rem; overflow: hidden; }
+.workers li > div { min-inline-size: 0; }
 .workers b { font: 600 1.125rem/1.3 var(--serif); color: var(--link); }
 .workers .url { display: block; font-family: var(--mono); font-size: 0.8125rem; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .workers .idle { color: var(--soft); }
