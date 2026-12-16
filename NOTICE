@@ -1,0 +1,57 @@
+Hybrid Search Engine
+====================
+
+The program is licensed under the MIT License.
+
+It includes short passages from the documentation below. They are split into
+passages and shown as plain text, and each one links to its original page. The
+owners of that documentation do not endorse this project.
+
+Go documentation
+  Source:  https://go.dev/doc/, https://go.dev/ref/, https://go.dev/blog/
+  Owner:   The Go Authors
+  License: Creative Commons Attribution 4.0
+           https://creativecommons.org/licenses/by/4.0/
+  Code in the documentation is under a BSD license: https://go.dev/LICENSE
+
+Kubernetes documentation
+  Source:  https://kubernetes.io/docs/
+  Owner:   The Kubernetes Authors
+  License: Creative Commons Attribution 4.0
+           https://creativecommons.org/licenses/by/4.0/
+
+Python documentation
+  Source:  https://docs.python.org/3/
+  Owner:   Python Software Foundation
+  License: Python Software Foundation License Version 2
+           https://docs.python.org/3/license.html
+
+Rust documentation
+  Source:  https://doc.rust-lang.org/ (The Book, the Reference, the Cargo Book)
+  Owner:   The Rust Project Developers
+  License: Apache License 2.0 or MIT License
+           https://www.rust-lang.org/policies/licenses
+
+PostgreSQL documentation
+  Source:  https://www.postgresql.org/docs/current/
+  License: PostgreSQL License, as follows
+
+  Portions Copyright (c) 1996-2026, The PostgreSQL Global Development Group
+  Portions Copyright (c) 1994, The Regents of the University of California
+
+  Permission to use, copy, modify, and distribute this software and its
+  documentation for any purpose, without fee, and without a written agreement
+  is hereby granted, provided that the above copyright notice and this
+  paragraph and the following two paragraphs appear in all copies.
+
+  IN NO EVENT SHALL THE UNIVERSITY OF CALIFORNIA BE LIABLE TO ANY PARTY FOR
+  DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, INCLUDING
+  LOST PROFITS, ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION,
+  EVEN IF THE UNIVERSITY OF CALIFORNIA HAS BEEN ADVISED OF THE POSSIBILITY OF
+  SUCH DAMAGE.
+
+  THE UNIVERSITY OF CALIFORNIA SPECIFICALLY DISCLAIMS ANY WARRANTIES,
+  INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+  FITNESS FOR A PARTICULAR PURPOSE. THE SOFTWARE PROVIDED HEREUNDER IS ON AN
+  "AS IS" BASIS, AND THE UNIVERSITY OF CALIFORNIA HAS NO OBLIGATIONS TO PROVIDE
+  MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.

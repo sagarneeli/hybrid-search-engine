@@ -34,16 +34,15 @@ type StatusError int
 func (e StatusError) Error() string { return fmt.Sprintf("the site answered %d", int(e)) }
 
 const (
-	MaxBody       = 2 << 20
-	maxRobots     = 500 << 10
-	maxRedirects  = 5
-	maxRetries    = 2
-	maxRetryWait  = 30 * time.Second
-	timeout       = 10 * time.Second
-	robotsFresh   = time.Hour
-	robotsRetry   = 5 * time.Minute
-	defaultAgent  = "HybridSearchBot"
-	agentHomePage = "https://github.com/sagarneeli/hybrid-search-engine"
+	MaxBody      = 2 << 20
+	maxRobots    = 500 << 10
+	maxRedirects = 5
+	maxRetries   = 2
+	maxRetryWait = 30 * time.Second
+	timeout      = 10 * time.Second
+	robotsFresh  = time.Hour
+	robotsRetry  = 5 * time.Minute
+	defaultAgent = "HybridSearchBot"
 )
 
 type Options struct {
@@ -53,6 +52,8 @@ type Options struct {
 	// AllowPrivate is for tests that run a local site.
 	AllowPrivate bool
 	Agent        string
+	// HomePage tells site owners what the crawler is for.
+	HomePage string
 }
 
 type Response struct {
@@ -266,7 +267,11 @@ func (c *Client) request(ctx context.Context, h *host, u *url.URL, limit int64, 
 	if err != nil {
 		return answer{}, err
 	}
-	req.Header.Set("User-Agent", fmt.Sprintf("%s/1.0 (+%s)", c.options.Agent, agentHomePage))
+	agent := c.options.Agent + "/1.0"
+	if c.options.HomePage != "" {
+		agent += " (+" + c.options.HomePage + ")"
+	}
+	req.Header.Set("User-Agent", agent)
 	res, err := c.http.Do(req)
 	if err != nil {
 		return answer{}, err

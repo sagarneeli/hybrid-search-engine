@@ -1,0 +1,92 @@
+[
+  {
+    "id": "go",
+    "name": "Go",
+    "host": "go.dev",
+    "scope": [
+      "/doc/",
+      "/ref/",
+      "/blog/"
+    ],
+    "seeds": [
+      "https://go.dev/doc/",
+      "https://go.dev/blog/all",
+      "https://go.dev/ref/spec",
+      "https://go.dev/ref/mod"
+    ],
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://go.dev/copyright"
+  },
+  {
+    "id": "kubernetes",
+    "name": "Kubernetes",
+    "host": "kubernetes.io",
+    "scope": [
+      "/docs/"
+    ],
+    "seeds": [
+      "https://kubernetes.io/docs/home/",
+      "https://kubernetes.io/docs/concepts/"
+    ],
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://git.k8s.io/website/LICENSE"
+  },
+  {
+    "id": "postgresql",
+    "name": "PostgreSQL",
+    "host": "www.postgresql.org",
+    "scope": [
+      "/docs/current/"
+    ],
+    "seeds": [
+      "https://www.postgresql.org/docs/current/index.html"
+    ],
+    "license": "PostgreSQL License",
+    "licenseUrl": "https://www.postgresql.org/about/licence/"
+  },
+  {
+    "id": "python",
+    "name": "Python",
+    "host": "docs.python.org",
+    "scope": [
+      "/3/"
+    ],
+    "exclude": [
+      "/3/genindex",
+      "/3/search.html",
+      "/3/download.html",
+      "/3/whatsnew/changelog.html",
+      "/3/py-modindex.html"
+    ],
+    "seeds": [
+      "https://docs.python.org/3/contents.html"
+    ],
+    "license": "PSF License 2",
+    "licenseUrl": "https://docs.python.org/3/license.html"
+  },
+  {
+    "id": "rust",
+    "name": "Rust",
+    "host": "doc.rust-lang.org",
+    "scope": [
+      "/book/",
+      "/reference/",
+      "/cargo/"
+    ],
+    "exclude": [
+      "/book/print.html",
+      "/reference/print.html",
+      "/cargo/print.html",
+      "/book/first-edition/",
+      "/book/second-edition/",
+      "/book/2018-edition/"
+    ],
+    "seeds": [
+      "https://doc.rust-lang.org/book/toc.html",
+      "https://doc.rust-lang.org/reference/toc.html",
+      "https://doc.rust-lang.org/cargo/toc.html"
+    ],
+    "license": "MIT or Apache 2.0",
+    "licenseUrl": "https://www.rust-lang.org/policies/licenses"
+  }
+]
