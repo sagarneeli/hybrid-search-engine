@@ -1,0 +1,234 @@
+{
+  "half": "final",
+  "questions": 60,
+  "passages": 38766,
+  "methods": [
+    {
+      "method": "keyword",
+      "ndcg10": {
+        "average": 0.5719278586626512,
+        "low": 0.46955065559461495,
+        "high": 0.6731234713377823
+      },
+      "mrr10": {
+        "average": 0.5454563492063491,
+        "low": 0.4347619047619047,
+        "high": 0.6559920634920636
+      },
+      "recall20": {
+        "average": 0.7666666666666667,
+        "low": 0.6666666666666666,
+        "high": 0.8583333333333333
+      },
+      "ndcg10ByKind": {
+        "exact": 0.8276537471385312,
+        "plain": 0.7234276658050429,
+        "reworded": 0.16470216304437965
+      }
+    },
+    {
+      "method": "meaning",
+      "ndcg10": {
+        "average": 0.4336608025760177,
+        "low": 0.3396727616643633,
+        "high": 0.5309373737754177
+      },
+      "mrr10": {
+        "average": 0.39499999999999996,
+        "low": 0.2959722222222222,
+        "high": 0.4997222222222222
+      },
+      "recall20": {
+        "average": 0.6777777777777778,
+        "low": 0.5638888888888888,
+        "high": 0.7861111111111111
+      },
+      "ndcg10ByKind": {
+        "exact": 0.5722440375347855,
+        "plain": 0.6135620579795106,
+        "reworded": 0.11517631221375686
+      }
+    },
+    {
+      "method": "hybrid",
+      "ndcg10": {
+        "average": 0.5633224078280935,
+        "low": 0.46163159894837097,
+        "high": 0.6672486250113664
+      },
+      "mrr10": {
+        "average": 0.5474470899470899,
+        "low": 0.4391798941798941,
+        "high": 0.6570105820105819
+      },
+      "recall20": {
+        "average": 0.7444444444444446,
+        "low": 0.6416666666666667,
+        "high": 0.8416666666666667
+      },
+      "ndcg10ByKind": {
+        "exact": 0.7283415003842986,
+        "plain": 0.7695756261606245,
+        "reworded": 0.19205009693935768
+      }
+    },
+    {
+      "method": "all-MiniLM-L6-v2",
+      "ndcg10": {
+        "average": 0.5669721460281658,
+        "low": 0.47627845836450333,
+        "high": 0.6586498003417998
+      },
+      "mrr10": {
+        "average": 0.5372222222222223,
+        "low": 0.43388888888888894,
+        "high": 0.6429166666666668
+      },
+      "recall20": {
+        "average": 0.8027777777777778,
+        "low": 0.7027777777777777,
+        "high": 0.8944444444444444
+      },
+      "ndcg10ByKind": {
+        "exact": 0.6114850965770937,
+        "plain": 0.759896577637032,
+        "reworded": 0.32953476387037206
+      }
+    }
+  ],
+  "losses": [
+    {
+      "id": "python-exact-6",
+      "text": "subprocess.run capture_output",
+      "keyword": 1,
+      "meaning": 0.3154648767857287,
+      "combined": 0.5
+    },
+    {
+      "id": "rust-exact-2",
+      "text": "Cargo.lock",
+      "keyword": 0.5,
+      "meaning": 0,
+      "combined": 0
+    },
+    {
+      "id": "go-reworded-4",
+      "text": "stop a query when the caller gives up waiting",
+      "keyword": 0,
+      "meaning": 0.43067655807339306,
+      "combined": 0
+    },
+    {
+      "id": "go-exact-2",
+      "text": "errors.Is errors.As %w",
+      "keyword": 1,
+      "meaning": 0.43067655807339306,
+      "combined": 0.6309297535714574
+    },
+    {
+      "id": "go-plain-2",
+      "text": "prevent SQL injection in Go",
+      "keyword": 1,
+      "meaning": 0.38685280723454163,
+      "combined": 0.6309297535714574
+    },
+    {
+      "id": "python-exact-4",
+      "text": "PYTHONPATH",
+      "keyword": 1,
+      "meaning": 0.38685280723454163,
+      "combined": 0.6309297535714574
+    },
+    {
+      "id": "python-plain-4",
+      "text": "sort a list of objects by a key",
+      "keyword": 1,
+      "meaning": 0.3154648767857287,
+      "combined": 0.6309297535714574
+    },
+    {
+      "id": "go-plain-4",
+      "text": "how to publish a Go module",
+      "keyword": 1,
+      "meaning": 0.483812883166777,
+      "combined": 0.6509209298071325
+    },
+    {
+      "id": "go-reworded-8",
+      "text": "see what a server was doing just before something went wrong",
+      "keyword": 0.2890648263178879,
+      "meaning": 0,
+      "combined": 0
+    },
+    {
+      "id": "rust-exact-8",
+      "text": "borrow of moved value",
+      "keyword": 0.2890648263178879,
+      "meaning": 0,
+      "combined": 0
+    },
+    {
+      "id": "kubernetes-reworded-4",
+      "text": "run setup steps before my main program starts",
+      "keyword": 0.2640681225725909,
+      "meaning": 0,
+      "combined": 0
+    },
+    {
+      "id": "postgresql-plain-8",
+      "text": "row level security policy",
+      "keyword": 0.6509209298071325,
+      "meaning": 0.8772153153380494,
+      "combined": 0.6934264036172708
+    },
+    {
+      "id": "rust-reworded-6",
+      "text": "keep several related packages in one repository",
+      "keyword": 0.17723928678404777,
+      "meaning": 0,
+      "combined": 0
+    },
+    {
+      "id": "kubernetes-plain-2",
+      "text": "run a job on a schedule",
+      "keyword": 1,
+      "meaning": 0.6131471927654585,
+      "combined": 0.8315546295836226
+    },
+    {
+      "id": "rust-exact-4",
+      "text": "#[derive(Debug)]",
+      "keyword": 0.5,
+      "meaning": 0,
+      "combined": 0.3333333333333333
+    },
+    {
+      "id": "kubernetes-exact-6",
+      "text": "ttlSecondsAfterFinished",
+      "keyword": 1,
+      "meaning": 0.8503449055347547,
+      "combined": 0.8772153153380494
+    },
+    {
+      "id": "postgresql-plain-2",
+      "text": "what is vacuum for",
+      "keyword": 0.5706417189553201,
+      "meaning": 1,
+      "combined": 0.9197207891481877
+    },
+    {
+      "id": "python-plain-8",
+      "text": "replace part of a program with a mock in unit tests",
+      "keyword": 0.8772153153380494,
+      "meaning": 1,
+      "combined": 0.9197207891481877
+    },
+    {
+      "id": "kubernetes-plain-8",
+      "text": "restrict traffic between pods",
+      "keyword": 0.17723928678404777,
+      "meaning": 0.30657359638272924,
+      "combined": 0.23719771276929624
+    }
+  ]
+}
