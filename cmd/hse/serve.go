@@ -73,7 +73,7 @@ func serveCommand(ctx context.Context, args []string) error {
 	}
 	answers := answer.New(answer.Config{
 		Key: os.Getenv("OPENROUTER_API_KEY"), URL: os.Getenv("OPENROUTER_URL"),
-		Models: list("OPENROUTER_MODEL", "meta/muse-ember-1.1:free,google/gemma-4-31b-it:free"), Daily: daily,
+		Models: list("OPENROUTER_MODEL", "z-ai/glm-5.3:free,google/gemma-4-31b-it:free,google/gemma-4-26b-a4b-it:free"), Daily: daily,
 	})
 
 	// There is no write timeout, because answers and crawls are streamed. Each handler sets its own limit.
