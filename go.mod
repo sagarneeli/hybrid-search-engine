@@ -2,4 +2,8 @@ module github.com/sagarneeli/hybrid-search-engine
 
 go 1.27
 
-require golang.org/x/net v0.65.0
+require (
+	github.com/kljensen/snowball v0.10.0
+	golang.org/x/net v0.65.0
+	golang.org/x/text v0.45.0
+)
