@@ -15,9 +15,11 @@ import (
 type Limits struct {
 	Pages, Depth, Workers int
 	Time                  time.Duration
+	// Yield, if set, is called before each page is processed, so more urgent work can go first.
+	Yield func(context.Context)
 }
 
-// Event types: waiting, fetching, page, repeat, skipped and finished.
+// Event types: queued, waiting, fetching, page, repeat, skipped and finished.
 type Event struct {
 	Seq    int    `json:"seq"`
 	Type   string `json:"type"`
@@ -28,6 +30,8 @@ type Event struct {
 	Title  string `json:"title,omitempty"`
 	Reason string `json:"reason,omitempty"`
 	WaitMS int64  `json:"waitMs,omitempty"`
+	// Place is the place in the queue, for a crawl that has not started.
+	Place int `json:"place,omitempty"`
 }
 
 type item struct {
@@ -196,6 +200,9 @@ func (c *crawler) read(ctx context.Context, worker int, next item) (page.Page, s
 	res, err := c.client.Get(ctx, next.url)
 	if err != nil {
 		return page.Page{}, "", err
+	}
+	if c.limits.Yield != nil {
+		c.limits.Yield(ctx)
 	}
 	p, err := page.Extract(res.URL, res.Body)
 	return p, res.URL, err

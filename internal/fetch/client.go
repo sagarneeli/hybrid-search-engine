@@ -54,6 +54,9 @@ type Options struct {
 	Agent        string
 	// HomePage tells site owners what the crawler is for.
 	HomePage string
+	// Keep is how long to reuse a page, using at most KeepBytes of memory.
+	Keep      time.Duration
+	KeepBytes int
 }
 
 type Response struct {
@@ -66,6 +69,16 @@ type Client struct {
 	options Options
 	http    *http.Client
 	hosts   map[string]*host
+
+	mu sync.Mutex
+	// kept is in the order the pages were read.
+	kept []keptPage
+}
+
+type keptPage struct {
+	asked string
+	page  Response
+	until time.Time
 }
 
 type host struct {
@@ -113,6 +126,9 @@ func (c *Client) Wait(rawURL string) time.Duration {
 	if err != nil {
 		return 0
 	}
+	if _, ok := c.recall(rawURL); ok {
+		return 0
+	}
 	h := c.hosts[strings.ToLower(u.Host)]
 	if h == nil {
 		return 0
@@ -128,17 +144,51 @@ func (c *Client) Get(ctx context.Context, rawURL string) (Response, error) {
 	if err != nil {
 		return Response{}, err
 	}
+	if page, ok := c.recall(rawURL); ok {
+		return page, nil
+	}
 	for range maxRedirects + 1 {
 		body, next, err := c.visit(ctx, u)
 		if err != nil {
 			return Response{}, err
 		}
 		if next == nil {
-			return Response{URL: u.String(), Body: body}, nil
+			page := Response{URL: u.String(), Body: body}
+			c.remember(rawURL, page)
+			return page, nil
 		}
 		u = next
 	}
 	return Response{}, ErrRedirects
+}
+
+func (c *Client) recall(asked string) (Response, bool) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	for _, k := range c.kept {
+		if k.asked == asked && time.Now().Before(k.until) {
+			return k.page, true
+		}
+	}
+	return Response{}, false
+}
+
+func (c *Client) remember(asked string, page Response) {
+	if c.options.Keep <= 0 {
+		return
+	}
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.kept = append(c.kept, keptPage{asked, page, time.Now().Add(c.options.Keep)})
+	size := 0
+	for _, k := range c.kept {
+		size += len(k.page.Body)
+	}
+	for size > c.options.KeepBytes || len(c.kept) > 0 && time.Now().After(c.kept[0].until) {
+		size -= len(c.kept[0].page.Body)
+		c.kept[0] = keptPage{}
+		c.kept = c.kept[1:]
+	}
 }
 
 func (c *Client) find(u *url.URL) (*host, error) {

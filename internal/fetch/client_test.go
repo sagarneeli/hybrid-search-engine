@@ -263,6 +263,52 @@ func TestRetries(t *testing.T) {
 	}
 }
 
+func TestRecentPagesAreReused(t *testing.T) {
+	visits := map[string]int{}
+	var mu sync.Mutex
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		defer mu.Unlock()
+		visits[r.URL.Path]++
+		if r.URL.Path == "/broken" {
+			w.WriteHeader(404)
+			return
+		}
+		page(w, strings.Repeat("a", 400))
+	}))
+	defer s.Close()
+	c := New(Options{Hosts: []string{strings.TrimPrefix(s.URL, "http://")}, AllowPrivate: true, MinDelay: 50 * time.Millisecond,
+		Keep: 200 * time.Millisecond, KeepBytes: 1000})
+	read := func(path string) {
+		t.Helper()
+		if r, err := get(t, c, s.URL+path); path != "/broken" && (err != nil || r.URL != s.URL+path || len(r.Body) < 400) {
+			t.Fatalf("%s: %d bytes from %s, %v", path, len(r.Body), r.URL, err)
+		}
+	}
+	read("/a")
+	if c.Wait(s.URL+"/a") != 0 || c.Wait(s.URL+"/b") == 0 {
+		t.Error("only a kept page needs no wait")
+	}
+	read("/a")
+	read("/broken")
+	read("/broken")
+	if visits["/a"] != 1 || visits["/broken"] != 2 {
+		t.Errorf("visits: %v", visits)
+	}
+	// Only two pages fit, so the oldest goes.
+	read("/b")
+	read("/c")
+	read("/a")
+	if visits["/a"] != 2 {
+		t.Errorf("a page beyond the memory limit was kept: %v", visits)
+	}
+	time.Sleep(250 * time.Millisecond)
+	read("/a")
+	if visits["/a"] != 3 {
+		t.Errorf("an old page was reused: %v", visits)
+	}
+}
+
 func TestWaitingCanBeCancelled(t *testing.T) {
 	s := newSite(t)
 	c := client(time.Minute, s)
