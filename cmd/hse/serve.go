@@ -1,6 +1,7 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"flag"
@@ -10,9 +11,11 @@ import (
 	"net/url"
 	"os"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
+	"github.com/sagarneeli/hybrid-search-engine/internal/answer"
 	"github.com/sagarneeli/hybrid-search-engine/internal/api"
 	"github.com/sagarneeli/hybrid-search-engine/internal/fetch"
 	"github.com/sagarneeli/hybrid-search-engine/internal/live"
@@ -64,11 +67,20 @@ func serveCommand(ctx context.Context, args []string) error {
 	}
 	log.Info("index loaded", "id", index.ID(), "pages", index.Pages(), "passages", index.Passages(), "ms", time.Since(started).Milliseconds())
 
+	daily, err := strconv.Atoi(cmp.Or(os.Getenv("ANSWER_DAILY_LIMIT"), "20"))
+	if err != nil {
+		return fmt.Errorf("ANSWER_DAILY_LIMIT: %w", err)
+	}
+	answers := answer.New(answer.Config{
+		Key: os.Getenv("OPENROUTER_API_KEY"), URL: os.Getenv("OPENROUTER_URL"),
+		Models: list("OPENROUTER_MODEL", "meta/muse-ember-1.1:free,google/gemma-4-31b-it:free"), Daily: daily,
+	})
+
 	// There is no write timeout, because answers and crawls are streamed. Each handler sets its own limit.
 	server := &http.Server{
 		Addr: ":" + port(),
 		Handler: api.New(api.Config{
-			Index: index, Version: version, Log: log, Live: crawls(ctx, index.Model()),
+			Index: index, Version: version, Log: log, Live: crawls(ctx, index.Model()), Answers: answers,
 			Origins:       list("ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:4173"),
 			VisitorHeader: os.Getenv("VISITOR_HEADER"),
 		}),

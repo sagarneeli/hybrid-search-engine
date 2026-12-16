@@ -42,10 +42,11 @@ type metrics struct {
 	requests map[requestKey]int
 	times    map[string]*histogram
 	stage    map[string]*histogram
+	answers  map[string]int
 }
 
 func newMetrics() *metrics {
-	return &metrics{requests: map[requestKey]int{}, times: map[string]*histogram{}, stage: map[string]*histogram{}}
+	return &metrics{requests: map[requestKey]int{}, times: map[string]*histogram{}, stage: map[string]*histogram{}, answers: map[string]int{}}
 }
 
 func observe(m map[string]*histogram, name string, d time.Duration) {
@@ -60,6 +61,12 @@ func (m *metrics) request(route string, status int, took time.Duration) {
 	defer m.mu.Unlock()
 	m.requests[requestKey{route, strconv.Itoa(status)}]++
 	observe(m.times, route, took)
+}
+
+func (m *metrics) answer(outcome string) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	m.answers[outcome]++
 }
 
 func (m *metrics) stages(t search.Timing) {
@@ -79,6 +86,10 @@ func (m *metrics) serve(w http.ResponseWriter, _ *http.Request) {
 		return slices.Compare([]string{a.route, a.status}, []string{b.route, b.status})
 	}) {
 		fmt.Fprintf(w, "hse_requests_total{route=%q,status=%q} %d\n", k.route, k.status, m.requests[k])
+	}
+	fmt.Fprintln(w, "# TYPE hse_answers_total counter")
+	for _, outcome := range slices.Sorted(maps.Keys(m.answers)) {
+		fmt.Fprintf(w, "hse_answers_total{outcome=%q} %d\n", outcome, m.answers[outcome])
 	}
 	show := func(name, label string, all map[string]*histogram) {
 		fmt.Fprintf(w, "# TYPE %s histogram\n", name)

@@ -2,6 +2,7 @@
 package api
 
 import (
+	"cmp"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -12,6 +13,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/sagarneeli/hybrid-search-engine/internal/answer"
 	"github.com/sagarneeli/hybrid-search-engine/internal/live"
 	"github.com/sagarneeli/hybrid-search-engine/internal/search"
 	"github.com/sagarneeli/hybrid-search-engine/internal/sites"
@@ -30,6 +32,8 @@ type Config struct {
 	// VisitorHeader is set by the host in front of the server. Empty means the connection's own address.
 	VisitorHeader string
 	Log           *slog.Logger
+	// Answers writes answers from search results.
+	Answers *answer.Answerer
 	// Live runs crawls that visitors start.
 	Live *live.Manager
 	// Now replaces the clock in tests.
@@ -40,13 +44,14 @@ type server struct {
 	Config
 	metrics  *metrics
 	searches *limiter
+	answers  *limiter
 }
 
 func New(c Config) http.Handler {
 	if c.Now == nil {
 		c.Now = time.Now
 	}
-	s := &server{Config: c, metrics: newMetrics(), searches: newLimiter(60, time.Minute, c.Now)}
+	s := &server{Config: c, metrics: newMetrics(), searches: newLimiter(60, time.Minute, c.Now), answers: newLimiter(5, time.Hour, c.Now)}
 	mux := http.NewServeMux()
 	handle := func(method, route string, h http.HandlerFunc) {
 		mux.Handle(strings.TrimSpace(method+" "+route), s.watch(route, h))
@@ -54,6 +59,9 @@ func New(c Config) http.Handler {
 	handle("GET", "/healthz", s.health)
 	handle("GET", "/metrics", s.metrics.serve)
 	handle("GET", "/v1/search", s.search)
+	if c.Answers != nil {
+		handle("POST", "/v1/answer", s.answer)
+	}
 	if c.Live != nil {
 		handle("POST", "/v1/crawls", s.startCrawl)
 		handle("GET", "/v1/crawls/{id}/events", s.watchCrawl)
@@ -108,39 +116,44 @@ func (s *server) search(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	query := r.URL.Query()
-	q, ok := question(w, query.Get("q"))
+	results, timing, mode, ok := s.find(w, query.Get("q"), query.Get("mode"), query.Get("site"), query.Get("crawl"), maxResults)
 	if !ok {
 		return
 	}
-	mode := search.Mode(query.Get("mode"))
-	switch mode {
-	case "":
-		mode = search.Hybrid
-	case search.Hybrid, search.Keyword, search.Meaning:
-	default:
-		fail(w, http.StatusBadRequest, "mode_unknown", "Choose hybrid, keyword or meaning.")
-		return
+	w.Header().Set("Server-Timing", fmt.Sprintf("keyword;dur=%.3f, meaning;dur=%.3f, fuse;dur=%.3f",
+		ms(timing.Keyword), ms(timing.Meaning), ms(timing.Fuse)))
+	reply(w, searchReply{mode, results})
+}
+
+// find checks what a visitor asked for and searches. If something is wrong, it answers with an error.
+func (s *server) find(w http.ResponseWriter, q, mode, site, crawl string, n int) ([]search.Result, search.Timing, search.Mode, bool) {
+	none := func() ([]search.Result, search.Timing, search.Mode, bool) { return nil, search.Timing{}, "", false }
+	q, ok := question(w, q)
+	if !ok {
+		return none()
 	}
-	site := query.Get("site")
+	how := cmp.Or(search.Mode(mode), search.Hybrid)
+	if how != search.Hybrid && how != search.Keyword && how != search.Meaning {
+		fail(w, http.StatusBadRequest, "mode_unknown", "Choose hybrid, keyword or meaning.")
+		return none()
+	}
 	if site != "" && !slices.ContainsFunc(sites.All, func(x sites.Site) bool { return x.ID == site }) {
 		fail(w, http.StatusBadRequest, "site_unknown", "That site is not part of this search.")
-		return
+		return none()
 	}
-	index, ok := s.chosenIndex(w, query.Get("crawl"))
+	index, ok := s.chosenIndex(w, crawl)
 	if !ok {
-		return
+		return none()
 	}
 	if s.Live != nil {
 		defer s.Live.Gate.Enter()()
 	}
-	results, timing := index.Search(q, mode, site, maxResults)
+	results, timing := index.Search(q, how, site, n)
 	if results == nil {
 		results = []search.Result{}
 	}
 	s.metrics.stages(timing)
-	w.Header().Set("Server-Timing", fmt.Sprintf("keyword;dur=%.3f, meaning;dur=%.3f, fuse;dur=%.3f",
-		ms(timing.Keyword), ms(timing.Meaning), ms(timing.Fuse)))
-	reply(w, searchReply{mode, results})
+	return results, timing, how, true
 }
 
 // chosenIndex is the main index, or the pages of one visitor's crawl.

@@ -121,6 +121,15 @@ var common = func() map[string]bool {
 	return out
 }()
 
+// QuestionWords lists the distinct searchable words of a question, without common ones if others remain.
+func QuestionWords(q string) []string {
+	var out []string
+	for _, t := range queryTokens(q) {
+		out = append(out, t.key)
+	}
+	return out
+}
+
 // queryTokens returns each distinct word once, in order.
 func queryTokens(q string) []token {
 	all := tokens(q)
