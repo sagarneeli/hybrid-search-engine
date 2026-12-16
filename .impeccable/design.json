@@ -1,0 +1,691 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T18:57:41.063Z",
+  "title": "Design System: Hybrid Search Engine",
+  "extensions": {
+    "colorMeta": {
+      "cloth": {
+        "role": "primary",
+        "displayName": "Petrol Cloth",
+        "canonical": "#123a4f",
+        "tonalRamp": [
+          "oklch(15% 0.029 235)",
+          "oklch(26% 0.043 235)",
+          "oklch(38% 0.058 235)",
+          "oklch(49% 0.058 235)",
+          "oklch(61% 0.058 235)",
+          "oklch(72% 0.049 235)",
+          "oklch(84% 0.035 235)",
+          "oklch(95% 0.014 235)"
+        ]
+      },
+      "cloth-deep": {
+        "role": "primary",
+        "displayName": "Deep Cloth",
+        "canonical": "#0c2c3d",
+        "tonalRamp": [
+          "oklch(15% 0.024 236)",
+          "oklch(26% 0.036 236)",
+          "oklch(38% 0.048 236)",
+          "oklch(49% 0.048 236)",
+          "oklch(61% 0.048 236)",
+          "oklch(72% 0.041 236)",
+          "oklch(84% 0.029 236)",
+          "oklch(95% 0.012 236)"
+        ]
+      },
+      "cloth-ink": {
+        "role": "primary",
+        "displayName": "Cloth Ink",
+        "canonical": "#eef6f8",
+        "tonalRamp": [
+          "oklch(15% 0.004 214)",
+          "oklch(26% 0.007 214)",
+          "oklch(38% 0.009 214)",
+          "oklch(49% 0.009 214)",
+          "oklch(61% 0.009 214)",
+          "oklch(72% 0.008 214)",
+          "oklch(84% 0.005 214)",
+          "oklch(95% 0.002 214)"
+        ]
+      },
+      "cloth-soft": {
+        "role": "primary",
+        "displayName": "Faded Cloth Ink",
+        "canonical": "#b4cdd8",
+        "tonalRamp": [
+          "oklch(15% 0.016 226)",
+          "oklch(26% 0.023 226)",
+          "oklch(38% 0.031 226)",
+          "oklch(49% 0.031 226)",
+          "oklch(61% 0.031 226)",
+          "oklch(72% 0.026 226)",
+          "oklch(84% 0.019 226)",
+          "oklch(95% 0.008 226)"
+        ]
+      },
+      "marker": {
+        "role": "secondary",
+        "displayName": "Highlighter",
+        "canonical": "#e3f35f",
+        "tonalRamp": [
+          "oklch(15% 0.085 115)",
+          "oklch(26% 0.128 115)",
+          "oklch(38% 0.170 115)",
+          "oklch(49% 0.170 115)",
+          "oklch(61% 0.170 115)",
+          "oklch(72% 0.145 115)",
+          "oklch(84% 0.102 115)",
+          "oklch(95% 0.043 115)"
+        ]
+      },
+      "marker-ink": {
+        "role": "secondary",
+        "displayName": "Highlighter Ink",
+        "canonical": "#14212b",
+        "tonalRamp": [
+          "oklch(15% 0.013 242)",
+          "oklch(26% 0.020 242)",
+          "oklch(38% 0.026 242)",
+          "oklch(49% 0.026 242)",
+          "oklch(61% 0.026 242)",
+          "oklch(72% 0.022 242)",
+          "oklch(84% 0.016 242)",
+          "oklch(95% 0.007 242)"
+        ]
+      },
+      "keyword": {
+        "role": "tertiary",
+        "displayName": "Keyword Blue",
+        "canonical": "#1257a8",
+        "tonalRamp": [
+          "oklch(15% 0.073 256)",
+          "oklch(26% 0.109 256)",
+          "oklch(38% 0.146 256)",
+          "oklch(49% 0.146 256)",
+          "oklch(61% 0.146 256)",
+          "oklch(72% 0.124 256)",
+          "oklch(84% 0.087 256)",
+          "oklch(95% 0.036 256)"
+        ]
+      },
+      "meaning": {
+        "role": "tertiary",
+        "displayName": "Meaning Plum",
+        "canonical": "#97286f",
+        "tonalRamp": [
+          "oklch(15% 0.082 346)",
+          "oklch(26% 0.122 346)",
+          "oklch(38% 0.163 346)",
+          "oklch(49% 0.163 346)",
+          "oklch(61% 0.163 346)",
+          "oklch(72% 0.139 346)",
+          "oklch(84% 0.098 346)",
+          "oklch(95% 0.041 346)"
+        ]
+      },
+      "link": {
+        "role": "neutral",
+        "displayName": "Index Blue",
+        "canonical": "#0d4f78",
+        "tonalRamp": [
+          "oklch(15% 0.046 243)",
+          "oklch(26% 0.069 243)",
+          "oklch(38% 0.092 243)",
+          "oklch(49% 0.092 243)",
+          "oklch(61% 0.092 243)",
+          "oklch(72% 0.078 243)",
+          "oklch(84% 0.055 243)",
+          "oklch(95% 0.023 243)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#eff3f5",
+        "tonalRamp": [
+          "oklch(15% 0.003 229)",
+          "oklch(26% 0.004 229)",
+          "oklch(38% 0.005 229)",
+          "oklch(49% 0.005 229)",
+          "oklch(61% 0.005 229)",
+          "oklch(72% 0.004 229)",
+          "oklch(84% 0.003 229)",
+          "oklch(95% 0.001 229)"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Clean Sheet",
+        "canonical": "#fbfdfd",
+        "tonalRamp": [
+          "oklch(15% 0.001 197)",
+          "oklch(26% 0.002 197)",
+          "oklch(38% 0.002 197)",
+          "oklch(49% 0.002 197)",
+          "oklch(61% 0.002 197)",
+          "oklch(72% 0.002 197)",
+          "oklch(84% 0.001 197)",
+          "oklch(95% 0.001 197)"
+        ]
+      },
+      "chosen": {
+        "role": "neutral",
+        "displayName": "Chosen Tint",
+        "canonical": "#e1ecf1",
+        "tonalRamp": [
+          "oklch(15% 0.007 227)",
+          "oklch(26% 0.010 227)",
+          "oklch(38% 0.014 227)",
+          "oklch(49% 0.014 227)",
+          "oklch(61% 0.014 227)",
+          "oklch(72% 0.012 227)",
+          "oklch(84% 0.008 227)",
+          "oklch(95% 0.003 227)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14212b",
+        "tonalRamp": [
+          "oklch(15% 0.013 242)",
+          "oklch(26% 0.020 242)",
+          "oklch(38% 0.026 242)",
+          "oklch(49% 0.026 242)",
+          "oklch(61% 0.026 242)",
+          "oklch(72% 0.022 242)",
+          "oklch(84% 0.016 242)",
+          "oklch(95% 0.007 242)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#4a5b67",
+        "tonalRamp": [
+          "oklch(15% 0.014 239)",
+          "oklch(26% 0.022 239)",
+          "oklch(38% 0.029 239)",
+          "oklch(49% 0.029 239)",
+          "oklch(61% 0.029 239)",
+          "oklch(72% 0.024 239)",
+          "oklch(84% 0.017 239)",
+          "oklch(95% 0.007 239)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#c4d1d8",
+        "tonalRamp": [
+          "oklch(15% 0.009 231)",
+          "oklch(26% 0.013 231)",
+          "oklch(38% 0.017 231)",
+          "oklch(49% 0.017 231)",
+          "oklch(61% 0.017 231)",
+          "oklch(72% 0.015 231)",
+          "oklch(84% 0.010 231)",
+          "oklch(95% 0.004 231)"
+        ]
+      },
+      "leader": {
+        "role": "neutral",
+        "displayName": "Leader Gray",
+        "canonical": "#8ea3af",
+        "tonalRamp": [
+          "oklch(15% 0.015 233)",
+          "oklch(26% 0.022 233)",
+          "oklch(38% 0.029 233)",
+          "oklch(49% 0.029 233)",
+          "oklch(61% 0.029 233)",
+          "oklch(72% 0.025 233)",
+          "oklch(84% 0.018 233)",
+          "oklch(95% 0.007 233)"
+        ]
+      },
+      "cloth-dark": {
+        "role": "primary",
+        "displayName": "Petrol Cloth (dark theme)",
+        "canonical": "#0f3041",
+        "tonalRamp": [
+          "oklch(15% 0.024 234)",
+          "oklch(26% 0.037 234)",
+          "oklch(38% 0.049 234)",
+          "oklch(49% 0.049 234)",
+          "oklch(61% 0.049 234)",
+          "oklch(72% 0.042 234)",
+          "oklch(84% 0.029 234)",
+          "oklch(95% 0.012 234)"
+        ]
+      },
+      "cloth-deep-dark": {
+        "role": "primary",
+        "displayName": "Deep Cloth (dark theme)",
+        "canonical": "#0a2230",
+        "tonalRamp": [
+          "oklch(15% 0.020 237)",
+          "oklch(26% 0.030 237)",
+          "oklch(38% 0.040 237)",
+          "oklch(49% 0.040 237)",
+          "oklch(61% 0.040 237)",
+          "oklch(72% 0.034 237)",
+          "oklch(84% 0.024 237)",
+          "oklch(95% 0.010 237)"
+        ]
+      },
+      "cloth-ink-dark": {
+        "role": "primary",
+        "displayName": "Cloth Ink (dark theme)",
+        "canonical": "#e9f2f5",
+        "tonalRamp": [
+          "oklch(15% 0.005 220)",
+          "oklch(26% 0.008 220)",
+          "oklch(38% 0.010 220)",
+          "oklch(49% 0.010 220)",
+          "oklch(61% 0.010 220)",
+          "oklch(72% 0.009 220)",
+          "oklch(84% 0.006 220)",
+          "oklch(95% 0.003 220)"
+        ]
+      },
+      "cloth-soft-dark": {
+        "role": "primary",
+        "displayName": "Faded Cloth Ink (dark theme)",
+        "canonical": "#a3bfcb",
+        "tonalRamp": [
+          "oklch(15% 0.017 226)",
+          "oklch(26% 0.026 226)",
+          "oklch(38% 0.035 226)",
+          "oklch(49% 0.035 226)",
+          "oklch(61% 0.035 226)",
+          "oklch(72% 0.030 226)",
+          "oklch(84% 0.021 226)",
+          "oklch(95% 0.009 226)"
+        ]
+      },
+      "marker-dark": {
+        "role": "secondary",
+        "displayName": "Highlighter (dark theme)",
+        "canonical": "#cfe04a",
+        "tonalRamp": [
+          "oklch(15% 0.085 116)",
+          "oklch(26% 0.128 116)",
+          "oklch(38% 0.170 116)",
+          "oklch(49% 0.170 116)",
+          "oklch(61% 0.170 116)",
+          "oklch(72% 0.145 116)",
+          "oklch(84% 0.102 116)",
+          "oklch(95% 0.043 116)"
+        ]
+      },
+      "marker-ink-dark": {
+        "role": "secondary",
+        "displayName": "Highlighter Ink (dark theme)",
+        "canonical": "#10180a",
+        "tonalRamp": [
+          "oklch(15% 0.015 133)",
+          "oklch(26% 0.022 133)",
+          "oklch(38% 0.029 133)",
+          "oklch(49% 0.029 133)",
+          "oklch(61% 0.029 133)",
+          "oklch(72% 0.025 133)",
+          "oklch(84% 0.018 133)",
+          "oklch(95% 0.007 133)"
+        ]
+      },
+      "keyword-dark": {
+        "role": "tertiary",
+        "displayName": "Keyword Blue (dark theme)",
+        "canonical": "#4f94e8",
+        "tonalRamp": [
+          "oklch(15% 0.072 255)",
+          "oklch(26% 0.108 255)",
+          "oklch(38% 0.144 255)",
+          "oklch(49% 0.144 255)",
+          "oklch(61% 0.144 255)",
+          "oklch(72% 0.122 255)",
+          "oklch(84% 0.086 255)",
+          "oklch(95% 0.036 255)"
+        ]
+      },
+      "meaning-dark": {
+        "role": "tertiary",
+        "displayName": "Meaning Plum (dark theme)",
+        "canonical": "#d9609f",
+        "tonalRamp": [
+          "oklch(15% 0.083 350)",
+          "oklch(26% 0.125 350)",
+          "oklch(38% 0.166 350)",
+          "oklch(49% 0.166 350)",
+          "oklch(61% 0.166 350)",
+          "oklch(72% 0.141 350)",
+          "oklch(84% 0.100 350)",
+          "oklch(95% 0.042 350)"
+        ]
+      },
+      "link-dark": {
+        "role": "neutral",
+        "displayName": "Index Blue (dark theme)",
+        "canonical": "#9ccbe8",
+        "tonalRamp": [
+          "oklch(15% 0.032 236)",
+          "oklch(26% 0.048 236)",
+          "oklch(38% 0.064 236)",
+          "oklch(49% 0.064 236)",
+          "oklch(61% 0.064 236)",
+          "oklch(72% 0.054 236)",
+          "oklch(84% 0.038 236)",
+          "oklch(95% 0.016 236)"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Cool Paper (dark theme)",
+        "canonical": "#0c141a",
+        "tonalRamp": [
+          "oklch(15% 0.009 241)",
+          "oklch(26% 0.013 241)",
+          "oklch(38% 0.017 241)",
+          "oklch(49% 0.017 241)",
+          "oklch(61% 0.017 241)",
+          "oklch(72% 0.015 241)",
+          "oklch(84% 0.010 241)",
+          "oklch(95% 0.004 241)"
+        ]
+      },
+      "sheet-dark": {
+        "role": "neutral",
+        "displayName": "Clean Sheet (dark theme)",
+        "canonical": "#121d25",
+        "tonalRamp": [
+          "oklch(15% 0.011 241)",
+          "oklch(26% 0.017 241)",
+          "oklch(38% 0.022 241)",
+          "oklch(49% 0.022 241)",
+          "oklch(61% 0.022 241)",
+          "oklch(72% 0.019 241)",
+          "oklch(84% 0.013 241)",
+          "oklch(95% 0.006 241)"
+        ]
+      },
+      "chosen-dark": {
+        "role": "neutral",
+        "displayName": "Chosen Tint (dark theme)",
+        "canonical": "#182a35",
+        "tonalRamp": [
+          "oklch(15% 0.016 236)",
+          "oklch(26% 0.023 236)",
+          "oklch(38% 0.031 236)",
+          "oklch(49% 0.031 236)",
+          "oklch(61% 0.031 236)",
+          "oklch(72% 0.027 236)",
+          "oklch(84% 0.019 236)",
+          "oklch(95% 0.008 236)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark theme)",
+        "canonical": "#e2eaef",
+        "tonalRamp": [
+          "oklch(15% 0.005 235)",
+          "oklch(26% 0.008 235)",
+          "oklch(38% 0.011 235)",
+          "oklch(49% 0.011 235)",
+          "oklch(61% 0.011 235)",
+          "oklch(72% 0.009 235)",
+          "oklch(84% 0.007 235)",
+          "oklch(95% 0.003 235)"
+        ]
+      },
+      "soft-dark": {
+        "role": "neutral",
+        "displayName": "Soft Ink (dark theme)",
+        "canonical": "#9fb1bc",
+        "tonalRamp": [
+          "oklch(15% 0.013 235)",
+          "oklch(26% 0.019 235)",
+          "oklch(38% 0.026 235)",
+          "oklch(49% 0.026 235)",
+          "oklch(61% 0.026 235)",
+          "oklch(72% 0.022 235)",
+          "oklch(84% 0.015 235)",
+          "oklch(95% 0.006 235)"
+        ]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark theme)",
+        "canonical": "#2b3c47",
+        "tonalRamp": [
+          "oklch(15% 0.015 237)",
+          "oklch(26% 0.022 237)",
+          "oklch(38% 0.029 237)",
+          "oklch(49% 0.029 237)",
+          "oklch(61% 0.029 237)",
+          "oklch(72% 0.025 237)",
+          "oklch(84% 0.018 237)",
+          "oklch(95% 0.007 237)"
+        ]
+      },
+      "leader-dark": {
+        "role": "neutral",
+        "displayName": "Leader Gray (dark theme)",
+        "canonical": "#5d7280",
+        "tonalRamp": [
+          "oklch(15% 0.017 237)",
+          "oklch(26% 0.025 237)",
+          "oklch(38% 0.033 237)",
+          "oklch(49% 0.033 237)",
+          "oklch(61% 0.033 237)",
+          "oklch(72% 0.028 237)",
+          "oklch(84% 0.020 237)",
+          "oklch(95% 0.008 237)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The opening line on the cover."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The heading of the Crawl and quality pages."
+      },
+      "index-letter": {
+        "displayName": "Index letter",
+        "purpose": "Letters that divide the index."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Result titles, section headings, table captions and the site name."
+      },
+      "index-entry": {
+        "displayName": "Index entry",
+        "purpose": "Entries in the index."
+      },
+      "answer": {
+        "displayName": "Answer",
+        "purpose": "The written answer."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Passages and explanations."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Navigation, search modes and the site menu."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Site names, licenses, ranks and notes."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code inside passages and answers."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "chevron-turn",
+        "value": "rotate 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Turns the chevron when an explanation opens."
+      },
+      {
+        "name": "wait-fill",
+        "value": "linear, lasting as long as the wait",
+        "purpose": "Fills a small bar while a crawl worker waits."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "max-width: 640px"
+      },
+      {
+        "name": "scores",
+        "value": "min-width: 700px"
+      },
+      {
+        "name": "wide",
+        "value": "min-width: 1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "The main search control, on the cloth cover.",
+      "html": "<div class=\"ds-cover\"><form class=\"ds-field\"><input type=\"search\" aria-label=\"Search\" placeholder=\"A question, a name or an error\"><button type=\"button\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/></svg>Search</button></form></div>",
+      "css": ".ds-cover { background: var(--cloth); padding: 1rem; } .ds-field { display: flex; background: var(--sheet); color: var(--ink); border-radius: 6px; font-family: var(--sans); } .ds-field:focus-within { outline: 3px solid var(--marker); } .ds-field input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: inherit; font: 400 1.0625rem/1.55 var(--sans); padding: 0.75rem 1rem; appearance: none; } .ds-field input::placeholder { color: var(--soft); opacity: 1; } .ds-field button { display: flex; align-items: center; gap: 0.5rem; background: var(--marker); color: var(--marker-ink); font: 600 1rem/1.55 var(--sans); padding: 0 1.1rem; margin: 4px; border-radius: 4px; cursor: pointer; border: 0; } .ds-field button:hover { filter: brightness(0.94); } .ds-field button:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }"
+    },
+    {
+      "name": "Search Modes",
+      "kind": "input",
+      "refersTo": "mode-option",
+      "description": "Three joined options, one selected.",
+      "html": "<div class=\"ds-cover\"><fieldset class=\"ds-modes\"><label><input type=\"radio\" name=\"ds-mode\" checked><span>Combined</span></label><label><input type=\"radio\" name=\"ds-mode\"><span>Keyword</span></label><label><input type=\"radio\" name=\"ds-mode\"><span>Meaning</span></label></fieldset></div>",
+      "css": ".ds-cover { background: var(--cloth); color: var(--cloth-ink); padding: 1rem; } .ds-modes { display: inline-flex; margin: 0; padding: 0; border: 1px solid var(--cloth-soft); border-radius: 6px; } .ds-modes label { position: relative; cursor: pointer; } .ds-modes input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .ds-modes span { display: block; padding: 0.55rem 0.9rem; font: 400 0.9375rem/1.55 var(--sans); border-radius: 5px; } .ds-modes label:hover span { background: var(--cloth-deep); } .ds-modes input:checked + span { background: var(--cloth-ink); color: #0c2c3d; font-weight: 600; } .ds-modes input:focus-visible + span { outline: 3px solid var(--marker); outline-offset: 2px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Links on the cover. The current page has a yellow underline.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Pages\"><a href=\"#\" aria-current=\"page\">Search</a><a href=\"#\">Crawl</a><a href=\"#\">How well it works</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 0.25rem; background: var(--cloth); padding: 1rem; } .ds-nav a { color: var(--cloth-soft); text-decoration: none; padding: 0.6rem 0.75rem; font: 400 0.9375rem/1.55 var(--sans); border-radius: 4px; } .ds-nav a:hover { color: var(--cloth-ink); background: var(--cloth-deep); } .ds-nav a[aria-current] { color: var(--cloth-ink); font-weight: 600; text-decoration: underline 3px var(--marker); text-underline-offset: 0.45em; } .ds-nav a:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on paper.",
+      "html": "<button type=\"button\" class=\"ds-primary\">Start the crawl</button>",
+      "css": ".ds-primary { background: var(--cloth); color: var(--cloth-ink); border: 1px solid var(--link); font: 600 1rem/1.55 var(--sans); padding: 0.65rem 1rem; border-radius: 6px; cursor: pointer; } .ds-primary:hover { background: var(--cloth-deep); } .ds-primary:focus-visible { outline: 3px solid var(--keyword); outline-offset: 2px; }"
+    },
+    {
+      "name": "Plain Button",
+      "kind": "button",
+      "refersTo": "button-plain",
+      "description": "The second choice beside a primary button.",
+      "html": "<button type=\"button\" class=\"ds-plain\">Start another crawl</button>",
+      "css": ".ds-plain { background: none; color: var(--ink); border: 1px solid var(--leader); font: 600 1rem/1.55 var(--sans); padding: 0.65rem 1rem; border-radius: 6px; cursor: pointer; } .ds-plain:hover { background: var(--chosen); } .ds-plain:focus-visible { outline: 3px solid var(--keyword); outline-offset: 2px; }"
+    },
+    {
+      "name": "Index Entry",
+      "kind": "custom",
+      "description": "A name joined to its value by a dotted leader.",
+      "html": "<a class=\"ds-entry\" href=\"#\"><span class=\"ds-name\">isolation levels</span><span class=\"ds-leader\" aria-hidden=\"true\"></span><span class=\"ds-value\">PostgreSQL</span></a>",
+      "css": ".ds-entry { display: flex; align-items: last baseline; padding: 0.4rem 0; color: var(--ink); text-decoration: none; } .ds-name { font: 400 1.125rem/1.3 var(--serif); } .ds-value { font: 400 0.875rem/1.55 var(--sans); color: var(--soft); } .ds-entry:hover .ds-name { background: var(--marker); color: var(--marker-ink); } .ds-leader { flex: 1; min-width: 1.25rem; height: 0.3em; align-self: last baseline; margin: 0 0.5rem; background: radial-gradient(circle, var(--leader) 1px, transparent 1.4px) 0 100% / 7px 4px repeat-x; } .ds-entry:focus-visible { outline: 3px solid var(--keyword); outline-offset: 2px; }"
+    },
+    {
+      "name": "Rank Button",
+      "kind": "button",
+      "refersTo": "rank-button-selected",
+      "description": "Shows both ranks of a result and opens the explanation. Shown selected.",
+      "html": "<button type=\"button\" class=\"ds-ranks\" aria-pressed=\"true\"><i class=\"ds-swatch ds-keyword\"></i><span>keyword</span><b>1</b><i class=\"ds-swatch ds-meaning\"></i><span>meaning</span><b>3</b></button>",
+      "css": ".ds-ranks { display: inline-flex; align-items: center; gap: 0.35rem; background: none; color: var(--ink); border: 1px solid transparent; border-radius: 4px; padding: 0.25rem 0.5rem; min-height: 2rem; font: 400 0.875rem/1.55 var(--sans); font-variant-numeric: tabular-nums; cursor: pointer; } .ds-ranks span { color: var(--soft); } .ds-ranks b { font-weight: 600; margin-right: 0.4rem; } .ds-ranks:hover { border-color: var(--leader); } .ds-ranks[aria-pressed=\"true\"] { background: var(--chosen); border-color: var(--leader); } .ds-swatch { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; } .ds-keyword { background: var(--keyword); } .ds-meaning { background: repeating-linear-gradient(135deg, var(--meaning) 0 3px, transparent 3px 5px); border: 1px solid var(--meaning); box-sizing: border-box; } .ds-ranks:focus-visible { outline: 3px solid var(--keyword); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ranking Explanation",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Takes a score apart with bars and a total.",
+      "html": "<section class=\"ds-why\"><h3>Why this ranks first</h3><h4><i class=\"ds-swatch ds-keyword\"></i>Keyword<span>rank 1</span></h4><div class=\"ds-row\"><span>detect</span><i class=\"ds-bar ds-keyword\" style=\"width:52%\"></i><span>5.98</span></div><div class=\"ds-row\"><span>races</span><i class=\"ds-bar ds-keyword\" style=\"width:100%\"></i><span>11.43</span></div><div class=\"ds-sum\"><span>Keyword score</span><span>17.41</span></div><h4><i class=\"ds-swatch ds-meaning\"></i>Meaning<span>rank 1</span></h4><div class=\"ds-row\"><span>Similarity</span><i class=\"ds-bar ds-meaning\" style=\"width:75%\"></i><span>0.75</span></div></section>",
+      "css": ".ds-why { max-width: 24rem; background: var(--sheet); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem; font: 400 0.9375rem/1.55 var(--sans); font-variant-numeric: tabular-nums; } .ds-why h3 { font: 600 1.25rem/1.3 var(--serif); margin: 0 0 1rem; } .ds-why h4 { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; font-weight: 600; margin: 0 0 0.5rem; } .ds-why h4 span { margin-left: auto; } .ds-row { display: grid; grid-template-columns: 7.5rem 1fr 3rem; align-items: center; gap: 0.5rem; padding: 0.2rem 0; } .ds-row span:last-child { text-align: right; } .ds-bar { display: block; height: 0.75rem; border-radius: 0 3px 3px 0; min-width: 3px; } .ds-sum { display: flex; justify-content: space-between; border-top: 1px solid var(--leader); margin: 0.3rem 0 1.5rem; padding-top: 0.4rem; font-weight: 600; } .ds-swatch { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; } .ds-keyword { background: var(--keyword); } .ds-meaning { background: repeating-linear-gradient(135deg, var(--meaning) 0 3px, transparent 3px 5px); border: 1px solid var(--meaning); box-sizing: border-box; }"
+    },
+    {
+      "name": "Citation",
+      "kind": "chip",
+      "refersTo": "citation",
+      "description": "A numbered button in an answer that leads to its source.",
+      "html": "<button type=\"button\" class=\"ds-cite\" aria-label=\"Source 2\">2</button>",
+      "css": ".ds-cite { font: 600 0.8125rem/1 var(--sans); font-variant-numeric: tabular-nums; background: var(--chosen); color: var(--link); border: 1px solid var(--leader); border-radius: 4px; min-width: 1.5rem; min-height: 1.5rem; cursor: pointer; } .ds-cite:hover { background: var(--marker); color: var(--marker-ink); } .ds-cite:focus-visible { outline: 3px solid var(--keyword); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Index at the Back of the Book",
+    "overview": "The site looks and works like the index of a good reference book. A petrol cloth cover holds the title and the search controls. Below it, cool paper carries serif entries, and dotted leaders join each name to its site or its ranks. One yellow highlighter marks what matters.\n\nThe look is flat, quiet and fairly dense. Hairlines, tone and alignment do the organizing. Color carries information: keyword search is solid blue and meaning search is striped plum, on every page. The numbers behind a ranking are set out like a worked sum, with a rule above the total.\n\nLight and dark are two versions of the same book. The dark theme turns the paper blue-black and keeps the cover, the highlighter and the two method colors in the same roles.",
+    "keyCharacteristics": [
+      "A full-width cloth cover above a plain paper page.",
+      "Serif for names and headings, sans for reading and controls, mono for code.",
+      "Dotted leaders between a name and its value.",
+      "One highlighter yellow.",
+      "Solid blue for keyword and striped plum for meaning.",
+      "Flat surfaces with thin borders and small corners."
+    ],
+    "rules": [
+      {
+        "name": "The One Highlighter Rule",
+        "body": "Yellow is the only bright accent. It marks a match, the current page, the search action, or the thing being pointed at. It is never decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Solid and Striped Rule",
+        "body": "Keyword is solid blue and meaning is striped plum, always beside a written label. The pattern and the label must be enough without the color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Themes Rule",
+        "body": "Every color has a light and a dark value. A new color needs both, and text must meet WCAG AA in both.",
+        "section": "colors"
+      },
+      {
+        "name": "The Names in Serif Rule",
+        "body": "Titles, entries and headings are serif. Controls, labels and explanations are sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lined-Up Numbers Rule",
+        "body": "Ranks, scores and counts use tabular figures. In sums and tables they align at the end of the row.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Page Rule",
+        "body": "Separate surfaces with tone and a 1px border, never with a drop shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do join a name to its value with a dotted leader when they share a line in a list.",
+      "Do show keyword as solid blue and meaning as striped plum, with the word beside the swatch or bar.",
+      "Do keep the highlighter for matches, the current page, the search action and pointing.",
+      "Do set ranks and scores in tabular figures, and put a rule above a total.",
+      "Do give every new color a light and a dark value.",
+      "Do keep visible focus rings: yellow on cloth, blue on paper.",
+      "Do give every drawing, such as the crawl map, an equivalent in words."
+    ],
+    "donts": [
+      "Don't use drop shadows to lift panels or buttons.",
+      "Don't use yellow for text on paper. Put dark text on yellow instead.",
+      "Don't use the striped pattern for anything except meaning search.",
+      "Don't rely on color alone to tell two methods apart.",
+      "Don't put each search result in its own card."
+    ]
+  }
+}

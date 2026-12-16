@@ -1,0 +1,27 @@
+# The API on Render's free plan. The website is on Vercel, see vercel.json.
+services:
+  - type: web
+    name: hybrid-search-engine-api
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    # Deploys only after every GitHub check on main has passed.
+    autoDeployTrigger: checksPass
+    envVars:
+      # Asked for once in the dashboard, and never stored here.
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://hybrid-search-engine.vercel.app
+      # Render's edge sets this header itself.
+      - key: VISITOR_HEADER
+        value: cf-connecting-ip
+      - key: ANSWER_DAILY_LIMIT
+        value: "20"
+      # Tells site owners who is crawling.
+      - key: CRAWLER_HOME
+        value: https://github.com/sagarneeli/hybrid-search-engine

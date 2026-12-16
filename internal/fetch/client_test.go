@@ -115,9 +115,9 @@ func TestPrivateAddressesRefused(t *testing.T) {
 
 func TestRedirectsAreChecked(t *testing.T) {
 	s, other := newSite(t), newSite(t)
-	s.mux.HandleFunc("/away", func(w http.ResponseWriter, r *http.Request) { http.Redirect(w, r, other.URL+"/x", 302) })
-	s.mux.HandleFunc("/file", func(w http.ResponseWriter, r *http.Request) { http.Redirect(w, r, "file:///etc/passwd", 302) })
-	s.mux.HandleFunc("/blocked", func(w http.ResponseWriter, r *http.Request) { http.Redirect(w, r, "/secret", 302) })
+	s.mux.HandleFunc("/away", func(w http.ResponseWriter, r *http.Request) { http.Redirect(w, r, other.URL+"/x", http.StatusFound) })
+	s.mux.HandleFunc("/file", func(w http.ResponseWriter, r *http.Request) { http.Redirect(w, r, "file:///etc/passwd", http.StatusFound) })
+	s.mux.HandleFunc("/blocked", func(w http.ResponseWriter, r *http.Request) { http.Redirect(w, r, "/secret", http.StatusFound) })
 	s.mux.HandleFunc("/hop/{n}", func(w http.ResponseWriter, r *http.Request) {
 		var n int
 		fmt.Sscan(r.PathValue("n"), &n)
@@ -125,7 +125,7 @@ func TestRedirectsAreChecked(t *testing.T) {
 			page(w, "arrived")
 			return
 		}
-		http.Redirect(w, r, fmt.Sprintf("/hop/%d", n-1), 302)
+		http.Redirect(w, r, fmt.Sprintf("/hop/%d", n-1), http.StatusFound)
 	})
 	c := client(0, s)
 	if _, err := get(t, c, s.URL+"/away"); !errors.Is(err, ErrHost) {
@@ -153,7 +153,7 @@ func TestRedirectsFollowRobots(t *testing.T) {
 		case "/robots.txt":
 			fmt.Fprint(w, "User-agent: *\nDisallow: /secret")
 		case "/open":
-			http.Redirect(w, r, "/secret", 302)
+			http.Redirect(w, r, "/secret", http.StatusFound)
 		default:
 			t.Error("the forbidden page was fetched")
 		}

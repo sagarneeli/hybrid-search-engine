@@ -1,6 +1,6 @@
 module github.com/sagarneeli/hybrid-search-engine/test/containers
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/moby/moby/api v1.57.1

@@ -2,13 +2,16 @@
 //
 //	go run ./eval/cmd -tune            try settings on the tuning half
 //	go run ./eval/cmd -half final      report on the final half
+//	go run ./eval/cmd -check           fail if quality dropped
 package main
 
 import (
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"log"
+	"math"
 	"os"
 	"runtime"
 	"slices"
@@ -36,13 +39,17 @@ func main() {
 	out := flag.String("out", "", "write results as JSON to this file")
 	dump := flag.String("dump", "", "write every passage as JSON lines to this file, for another model to rank")
 	speed := flag.Bool("speed", false, "time every question on one processor")
+	gate := flag.Bool("check", false, "fail if quality dropped, or differs from eval/results.json")
+	budget := flag.Float64("budget", 0, "with -speed, fail if p95 takes more milliseconds than this")
 	flag.Parse()
 
 	var err error
-	if *dump != "" {
+	if *gate {
+		err = check(*index, "eval/results.json")
+	} else if *dump != "" {
 		err = dumpPassages(*index, *dump)
 	} else if *speed {
-		err = timeSearches(*index)
+		err = timeSearches(*index, *budget)
 	} else if *tune {
 		err = compare(*pages, *model)
 	} else {
@@ -262,7 +269,7 @@ func open(path string) (*search.Index, error) {
 }
 
 // timeSearches reports how long a search keeps one processor busy.
-func timeSearches(path string) error {
+func timeSearches(path string, budget float64) error {
 	x, err := open(path)
 	if err != nil {
 		return err
@@ -285,6 +292,62 @@ func timeSearches(path string) error {
 	slices.Sort(took)
 	at := func(share float64) float64 { return took[int(share*float64(len(took)-1))] }
 	fmt.Printf("%d searches over %d passages: p50 %.2f ms, p95 %.2f ms, p99 %.2f ms\n", len(took), x.Passages(), at(0.5), at(0.95), at(0.99))
+	if budget > 0 && at(0.95) > budget {
+		return fmt.Errorf("p95 is over the budget of %.0f ms", budget)
+	}
+	return nil
+}
+
+// check guards two promises: combined search keeps up with keyword search on the tuning half,
+// and the published results come from this index and this code.
+func check(indexPath, published string) error {
+	x, err := open(indexPath)
+	if err != nil {
+		return err
+	}
+	measure := func(half string, mode search.Mode) (float64, error) {
+		list, err := questions(half)
+		if err != nil {
+			return 0, err
+		}
+		return average(x.Measure(list, mode).NDCG), nil
+	}
+	combined, err := measure("tune", search.Hybrid)
+	if err != nil {
+		return err
+	}
+	words, err := measure("tune", search.Keyword)
+	if err != nil {
+		return err
+	}
+	fmt.Printf("tuning half: combined %.3f, keyword %.3f\n", combined, words)
+	if combined < words {
+		return errors.New("combined search fell behind keyword search")
+	}
+	text, err := os.ReadFile(published)
+	if err != nil {
+		return err
+	}
+	var r results
+	if err := json.Unmarshal(text, &r); err != nil {
+		return err
+	}
+	for _, mode := range modes {
+		i := slices.IndexFunc(r.Methods, func(m method) bool { return m.Method == string(mode) })
+		if i < 0 {
+			return fmt.Errorf("%s has no results for %s", published, mode)
+		}
+		got, err := measure(r.Half, mode)
+		if err != nil {
+			return err
+		}
+		want := r.Methods[i].NDCG.Average
+		fmt.Printf("%s half: %s %.4f, published %.4f\n", r.Half, mode, got, want)
+		// Processors round a little differently, which can swap two nearly equal pages.
+		if math.Abs(got-want) > 0.005 {
+			return errors.New("the published results do not match")
+		}
+	}
 	return nil
 }
 

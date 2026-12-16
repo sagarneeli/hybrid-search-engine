@@ -18,6 +18,8 @@ services:
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       ALLOWED_ORIGINS: http://localhost:3000,http://localhost:5173
       VISITOR_HEADER: X-Visitor-Address
+      # Tells site owners who is crawling.
+      CRAWLER_HOME: https://github.com/sagarneeli/hybrid-search-engine
     ports: ["127.0.0.1:${API_PORT:-8080}:8080"]
     networks: [internal, outbound]
     cpus: 1
