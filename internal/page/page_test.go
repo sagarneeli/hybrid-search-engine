@@ -147,3 +147,21 @@ func FuzzExtract(f *testing.F) {
 		}
 	})
 }
+
+func TestPageFurnitureIsLeftOut(t *testing.T) {
+	p, err := Extract("https://example.com/a", []byte(`<main>
+		<h1 class="small"><a href="/blog/">The Blog</a></h1>
+		<h1><a class="header" href="#real">Real title</a></h1>
+		<div class="rule"><a href="#r">[statement.syntax]</a></div>
+		<div class="tests-popup">Tests with this rule:</div>
+		<p>The text.</p>
+		<p><b>Next article: </b><a href="/b">B</a><br><b>Previous article: </b><a href="/c">C</a><br><b><a href="/all">Blog Index</a></b></p>
+		<div id="pre-footer"><h2>Feedback</h2><p>Thanks for the feedback.</p></div>
+		<div class="td-page-meta__lastmod">Last modified today</div></main>`))
+	if err != nil || p.Title != "Real title" || len(p.Blocks) != 1 || p.Blocks[0].Text != "The text." {
+		t.Errorf("%q %+v %v", p.Title, p.Blocks, err)
+	}
+	if len(p.Links) != 6 {
+		t.Errorf("links should still be followed: %v", p.Links)
+	}
+}

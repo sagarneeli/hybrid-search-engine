@@ -115,14 +115,20 @@ var skippedTags = []atom.Atom{
 // Menus and page tools that sit inside the main content of the sites we read.
 var skippedClasses = []string{
 	"navheader", "navfooter", "SiteBreadcrumb", "breadcrumb", "TOC", "toc", "headerlink", "id_link", "anchor",
-	"screen-reader-only", "visually-hidden", "boring", "pre-footer", "td-page-meta", "feedback--prompt",
+	"screen-reader-only", "visually-hidden", "boring", "pre-footer", "td-page-meta__lastmod", "rule", "tests-popup",
 }
 
 func skipped(n *html.Node) bool {
-	if slices.Contains(skippedTags, n.DataAtom) || attr(n, "hidden") == "hidden" || attr(n, "role") == "navigation" {
+	if slices.Contains(skippedTags, n.DataAtom) || attr(n, "hidden") == "hidden" || attr(n, "role") == "navigation" || attr(n, "id") == "pre-footer" || isBanner(n) {
 		return true
 	}
 	return slices.ContainsFunc(skippedClasses, func(c string) bool { return hasClass(n, c) })
+}
+
+// isBanner finds a top heading that is only a link to another page, such as a blog's name above each post.
+func isBanner(n *html.Node) bool {
+	a := n.FirstChild
+	return n.DataAtom == atom.H1 && a != nil && a == n.LastChild && a.DataAtom == atom.A && !strings.Contains(attr(a, "href"), "#")
 }
 
 func (r *reader) walk(n *html.Node) {
@@ -201,7 +207,7 @@ func (r *reader) flush() {
 }
 
 func (r *reader) add(text string, code bool) {
-	if strings.TrimSpace(text) == "" {
+	if strings.TrimSpace(text) == "" || strings.HasSuffix(text, " Blog Index") {
 		return
 	}
 	var path []string
