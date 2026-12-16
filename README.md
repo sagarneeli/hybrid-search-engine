@@ -85,6 +85,7 @@ Measured on 2026-12-16 in Docker on an Apple M1, with one processor and 512 MB f
 | First event of a crawl | 3.5 ms | 9.2 ms | | p95 under 200 ms |
 | Page map with 30 pages, per frame | 16.7 ms | 16.7 ms | 16.8 ms | p95 at most 16.7 ms |
 
+- On GitHub's test machine, a faster Intel or AMD server, the same search takes 1.7 ms (p50), 2.2 ms (p95) and 2.5 ms (p99).
 - Memory stays at or under 300 MiB, even while crawling very large pages. The target is 350.
 - Without its polite waiting, the crawler reads about 2,800 pages a second from a local test site. It never does that to a real one.
 - Lighthouse on mobile: performance 95 (median of 3, from 63 to 100), accessibility 100.

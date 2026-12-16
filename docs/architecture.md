@@ -23,7 +23,7 @@ flowchart TD
 
 - **Passages.** Pages are cut at headings, then into pieces that keep code blocks whole. There are 38,766.
 - **Keyword.** BM25, with extra weight for words in titles and headings. The index also keeps names such as `errors.Is` whole.
-- **Meaning.** A static model looks up a vector for each word and averages them, so no neural network runs. Vectors have 256 numbers of 8 bits each. Comparing a question with all of them takes a few milliseconds, so there is no approximate index.
+- **Meaning.** A static model looks up a vector for each word and averages them, so no neural network runs. Vectors have 256 numbers of 8 bits each. Comparing a question with all of them takes a few milliseconds, so there is no approximate index. On Intel and AMD processors with AVX2, a short assembly routine compares 16 numbers at a time.
 - **Combining.** Reciprocal rank fusion works on pages, not passages. The two methods often pick different sections of the same right page, and fusing passages threw that agreement away.
 
 Every number on the page comes from this calculation. The page rounds each part first and then adds them, so the sum a visitor sees is right.
