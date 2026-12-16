@@ -247,6 +247,11 @@ func (c *crawler) finish(ctx context.Context, worker int, s *site, from item, p 
 			c.add(address, link, address, from.depth+1)
 		}
 	}
+	if print.words == 0 {
+		e.Type, e.Reason = "skipped", "it only lists links"
+		c.send(e)
+		return
+	}
 	for _, other := range s.prints {
 		if print.matches(other) {
 			c.same(e, "")
