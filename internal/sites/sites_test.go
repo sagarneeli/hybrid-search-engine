@@ -12,6 +12,8 @@ func TestFind(t *testing.T) {
 		"https://docs.python.org/3/genindex-A.html":     "",
 		"https://doc.rust-lang.org/book/print.html":     "",
 		"https://go.dev.example.com/doc/":               "",
+		"https://kubernetes.io/docs/concepts/_print/":   "",
+		"https://go.dev/doc/codewalk/?fileprint=x.go":   "",
 		"ftp://go.dev/doc/":                             "",
 	} {
 		s, ok := Find(All, address)

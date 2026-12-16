@@ -166,6 +166,21 @@ func TestRepeatsAreSkipped(t *testing.T) {
 	}
 }
 
+func TestPagesFromOneTemplateAreKept(t *testing.T) {
+	text := essay(5, 400)
+	w := newWeb(t, map[string]string{
+		"/":       body("Home", essay(1, 200), "/config", "/secret"),
+		"/config": body("ConfigMap", "ConfigMap "+text),
+		"/secret": body("Secret", "Secret "+text),
+	})
+	c, scope := clientFor(0, w)
+	var r recorder
+	pages, err := Run(t.Context(), c, []string{w.URL + "/"}, scope, roomy, r.add)
+	if err != nil || len(pages) != 3 {
+		t.Errorf("%d pages, %d repeats, %v", len(pages), r.count("repeat"), err)
+	}
+}
+
 func TestPagesWithoutTextAreNotRepeats(t *testing.T) {
 	w := newWeb(t, map[string]string{
 		"/":  body("Home", essay(1, 200), "/a", "/b"),

@@ -13,6 +13,7 @@ type fingerprint struct {
 	similar uint64
 	exact   uint64
 	words   int
+	title   string
 }
 
 const (
@@ -37,7 +38,7 @@ func fingerprintOf(p page.Page) fingerprint {
 			}
 		}
 	}
-	f := fingerprint{exact: hash(strings.Join(words, " ")), words: len(words)}
+	f := fingerprint{title: p.Title, exact: hash(strings.Join(words, " ")), words: len(words)}
 	for bit, n := range counts {
 		if n > 0 {
 			f.similar |= 1 << bit
@@ -50,7 +51,8 @@ func (f fingerprint) matches(g fingerprint) bool {
 	if f.words < shortPage || g.words < shortPage {
 		return f.exact == g.exact
 	}
-	return bits.OnesCount64(f.similar^g.similar) <= maxDistance
+	// Reference pages made from one template can differ in only a few words, but their titles differ too.
+	return f.title == g.title && bits.OnesCount64(f.similar^g.similar) <= maxDistance
 }
 
 func hash(s string) uint64 {

@@ -15,7 +15,11 @@
       "https://go.dev/ref/mod"
     ],
     "license": "CC BY 4.0",
-    "licenseUrl": "https://go.dev/copyright"
+    "licenseUrl": "https://go.dev/copyright",
+    "exclude": [
+      "/doc/codewalk/",
+      "/doc/devel/weekly"
+    ]
   },
   {
     "id": "kubernetes",
@@ -29,7 +33,11 @@
       "https://kubernetes.io/docs/concepts/"
     ],
     "license": "CC BY 4.0",
-    "licenseUrl": "https://git.k8s.io/website/LICENSE"
+    "licenseUrl": "https://git.k8s.io/website/LICENSE",
+    "exclude": [
+      "/_print/",
+      "/docs/reference/generated/"
+    ]
   },
   {
     "id": "postgresql",
@@ -42,7 +50,10 @@
       "https://www.postgresql.org/docs/current/index.html"
     ],
     "license": "PostgreSQL License",
-    "licenseUrl": "https://www.postgresql.org/about/licence/"
+    "licenseUrl": "https://www.postgresql.org/about/licence/",
+    "exclude": [
+      "/bookindex.html"
+    ]
   },
   {
     "id": "python",
@@ -79,7 +90,8 @@
       "/cargo/print.html",
       "/book/first-edition/",
       "/book/second-edition/",
-      "/book/2018-edition/"
+      "/book/2018-edition/",
+      "/cargo/CHANGELOG.html"
     ],
     "seeds": [
       "https://doc.rust-lang.org/book/toc.html",

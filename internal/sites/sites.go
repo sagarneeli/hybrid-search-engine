@@ -5,13 +5,15 @@ import (
 	_ "embed"
 	"encoding/json"
 	"net/url"
+	"slices"
 	"strings"
 )
 
 type Site struct {
-	ID         string   `json:"id"`
-	Name       string   `json:"name"`
-	Host       string   `json:"host"`
+	ID   string `json:"id"`
+	Name string `json:"name"`
+	Host string `json:"host"`
+	// Scope lists how approved paths begin, and Exclude what they may not contain.
 	Scope      []string `json:"scope"`
 	Exclude    []string `json:"exclude"`
 	Seeds      []string `json:"seeds"`
@@ -38,18 +40,13 @@ func Find(all []Site, address string) (Site, bool) {
 		return Site{}, false
 	}
 	for _, s := range all {
-		if s.Host == u.Host && hasPrefix(s.Scope, u.Path) && !hasPrefix(s.Exclude, u.Path) {
+		if s.Host == u.Host && matches(s.Scope, u.Path, strings.HasPrefix) && !matches(s.Exclude, u.Path, strings.Contains) {
 			return s, true
 		}
 	}
 	return Site{}, false
 }
 
-func hasPrefix(prefixes []string, path string) bool {
-	for _, p := range prefixes {
-		if strings.HasPrefix(path, p) {
-			return true
-		}
-	}
-	return false
+func matches(list []string, path string, match func(path, part string) bool) bool {
+	return slices.ContainsFunc(list, func(part string) bool { return match(path, part) })
 }

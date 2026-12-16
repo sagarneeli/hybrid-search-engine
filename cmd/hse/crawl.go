@@ -60,7 +60,7 @@ func crawlCommand(ctx context.Context, args []string) error {
 	bySite := map[string][]page.Page{}
 	for _, p := range pages {
 		// These pages only list links.
-		if strings.HasSuffix(p.URL, "/toc.html") || len(p.Blocks) == 0 {
+		if strings.HasSuffix(p.URL, "/toc.html") || strings.HasSuffix(p.URL, "/contents.html") {
 			continue
 		}
 		s, _ := sites.Find(sites.All, p.URL)
