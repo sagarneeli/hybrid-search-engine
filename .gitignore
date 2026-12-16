@@ -1,0 +1,11 @@
+/data
+/.env
+/.env.*
+.superpowers/
+.claude/
+.impeccable/review/
+node_modules
+dist
+test-results/
+playwright-report/
+.DS_Store
