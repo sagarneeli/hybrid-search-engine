@@ -8,6 +8,9 @@ afterEach(() => {
 });
 
 Element.prototype.scrollIntoView = () => {};
+// jsdom cannot draw or measure. Playwright checks the page map in a real browser.
+HTMLCanvasElement.prototype.getContext = () => null;
+window.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} };
 window.matchMedia ??= ((query: string) => ({
   matches: false, media: query, addEventListener() {}, removeEventListener() {},
 })) as unknown as typeof window.matchMedia;

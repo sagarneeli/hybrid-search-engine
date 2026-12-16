@@ -20,7 +20,7 @@ export type AnswerEvent =
   | { type: "reset"; reason: string }
   | { type: "done"; source: "model" | "passages"; reason?: string; model?: string; highlights?: Highlight[] };
 
-const base: string = import.meta.env.VITE_API_URL ?? "";
+export const base: string = import.meta.env.VITE_API_URL ?? "";
 
 export class Problem extends Error {
   constructor(readonly code: string, message: string, readonly wait = 0) { super(message); }
@@ -39,6 +39,10 @@ export async function request(path: string, init?: RequestInit): Promise<Respons
   throw new Problem(body?.error?.code ?? "server", body?.error?.message ?? "The server had a problem. Please try again.",
     Number(response.headers.get("Retry-After")) || 0);
 }
+
+/** "in 7 minutes" reads better than "in 420 seconds". */
+export const after = (seconds: number) =>
+  seconds <= 0 ? "" : ` Try again in ${seconds < 100 ? `${seconds} seconds` : `${Math.ceil(seconds / 60)} minutes`}.`;
 
 type Query = Pick<Address, "q" | "mode" | "site" | "crawl">;
 

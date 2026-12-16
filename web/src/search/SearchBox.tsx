@@ -20,7 +20,9 @@ export function SearchBox({ address, go }: { address: Address; go(next: Partial<
             <label key={m}><input type="radio" name="mode" checked={address.mode === m} onChange={() => go({ mode: m })} /><span>{modeNames[m]}</span></label>
           ))}
         </fieldset>
-        {!address.crawl && (
+        {address.crawl ? (
+          <p className="only">Only the pages of your crawl <button type="button" onClick={() => go({ crawl: "" })}>Search all pages</button></p>
+        ) : (
           <select aria-label="Site" value={address.site} onChange={(e) => go({ site: e.target.value })}>
             <option value="">All five sites</option>
             {sites.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}

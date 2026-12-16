@@ -1,5 +1,7 @@
 import { Moon, Sun } from "lucide-react";
 import { useState, type MouseEvent } from "react";
+import { Crawl } from "./crawl/Crawl";
+import { Quality } from "./quality/Quality";
 import { Search } from "./search/Search";
 import { SearchBox } from "./search/SearchBox";
 import { useAddress, type Address } from "./state/address";
@@ -12,10 +14,10 @@ export function App() {
   const visit = (e: MouseEvent, view: Address["view"]) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
-    go({ view, ...none });
+    go({ view, ...none, crawl: view === "crawl" ? address.crawl : "" });
     scrollTo?.(0, 0);
   };
-  const start = address.view === "search" && !address.q;
+  const start = address.view === "search" && !address.q && !address.crawl;
   return (
     <>
       <header className={start ? "cover start" : "cover"}>
@@ -38,7 +40,7 @@ export function App() {
       </header>
       {address.view === "search" ? <Search address={address} go={go} />
         : address.view === "missing" ? <main><div className="notice"><h1>There is no such page</h1><p><a href="/" onClick={(e) => visit(e, "search")}>Go to search</a></p></div></main>
-        : <main><div className="notice"><h1>{address.view === "crawl" ? "Crawl" : "How well it works"}</h1><p>This page is still being built.</p></div></main>}
+        : address.view === "crawl" ? <Crawl id={address.crawl} go={go} /> : <Quality go={go} />}
       <footer>
         <p>Each result names its site and license. Searches are not logged.</p>
         <p>Made by Sagar Neeli: <a href="https://github.com/sagarneeli/hybrid-search-engine">code on GitHub</a>, <a href="https://www.linkedin.com/in/sagarneeli/">LinkedIn</a></p>

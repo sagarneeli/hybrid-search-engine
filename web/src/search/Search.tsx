@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Problem, search, type Highlight, type Result } from "../api";
+import { after, Problem, search, type Highlight, type Result } from "../api";
 import { modeNames, type Address, type Mode } from "../state/address";
 import { Answer } from "./Answer";
 import { moves } from "./parts";
@@ -55,7 +55,7 @@ export function Search({ address, go }: { address: Address; go(next: Partial<Add
     return () => { clearTimeout(slow); call.abort(); setWaking(false); };
   }, [q, mode, site, crawl, tries]);
 
-  if (!q) return <main><Start go={go} /></main>;
+  if (!q) return <main>{crawl ? <p className="wait">Type what you want to find. Pages are kept for 30 minutes after a crawl.</p> : <Start go={go} />}</main>;
   const key = JSON.stringify([q, site, crawl]);
   // Saved results cover combined search over all sites only.
   const example = waking && mode === "hybrid" && !site && !crawl ? saved?.results[q] : undefined;
@@ -74,7 +74,7 @@ export function Search({ address, go }: { address: Address; go(next: Partial<Add
       </div>
       {problem && (
         <div className="notice" role="alert">
-          <p>{problem.message}{problem.wait > 0 && ` Try again in ${problem.wait} seconds.`}</p>
+          <p>{problem.message}{after(problem.wait)}</p>
           <button type="button" className="link" onClick={() => setTries(tries + 1)}>Try again</button>
         </div>
       )}
