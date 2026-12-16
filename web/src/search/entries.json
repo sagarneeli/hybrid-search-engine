@@ -1,0 +1,112 @@
+[
+  {
+    "entry": "async functions, several at once",
+    "q": "run several async functions at the same time",
+    "site": "python"
+  },
+  {
+    "entry": "backups of a database",
+    "q": "how to back up a database",
+    "site": "postgresql"
+  },
+  {
+    "entry": "borrow checker errors",
+    "q": "cannot borrow as mutable more than once",
+    "site": "rust"
+  },
+  {
+    "entry": "cleanup when a function ends",
+    "q": "run cleanup when a function returns",
+    "site": "go"
+  },
+  {
+    "entry": "configuration, passing it to pods",
+    "q": "pass configuration to a pod as environment variables",
+    "site": "kubernetes"
+  },
+  {
+    "entry": "data races, detecting",
+    "q": "how do I detect data races",
+    "site": "go"
+  },
+  {
+    "entry": "deployments, undoing",
+    "q": "undo a bad deployment",
+    "site": "kubernetes"
+  },
+  {
+    "entry": "errors, returning instead of panicking",
+    "q": "return an error instead of panicking",
+    "site": "rust"
+  },
+  {
+    "entry": "garbage collector, tuning",
+    "q": "GOGC",
+    "site": "go"
+  },
+  {
+    "entry": "indexes, choosing",
+    "q": "which columns should have an index",
+    "site": "postgresql"
+  },
+  {
+    "entry": "isolation levels",
+    "q": "difference between read committed and serializable",
+    "site": "postgresql"
+  },
+  {
+    "entry": "lifetimes in functions",
+    "q": "why does a function need a lifetime parameter",
+    "site": "rust"
+  },
+  {
+    "entry": "list comprehensions",
+    "q": "when to use a list comprehension",
+    "site": "python"
+  },
+  {
+    "entry": "memory limits for pods",
+    "q": "how do I limit memory for a pod",
+    "site": "kubernetes"
+  },
+  {
+    "entry": "ownership",
+    "q": "what is ownership",
+    "site": "rust"
+  },
+  {
+    "entry": "query plans, reading",
+    "q": "how to read the output of EXPLAIN",
+    "site": "postgresql"
+  },
+  {
+    "entry": "readiness of a pod",
+    "q": "send traffic to a pod only when it is ready",
+    "site": "kubernetes"
+  },
+  {
+    "entry": "tests, skipping",
+    "q": "skip a test on some platforms",
+    "site": "python"
+  },
+  {
+    "entry": "vacuum",
+    "q": "what is vacuum for",
+    "site": "postgresql"
+  },
+  {
+    "entry": "virtual environments",
+    "q": "create a virtual environment",
+    "site": "python"
+  },
+  {
+    "entry": "workspaces in Cargo",
+    "q": "share one Cargo.lock between several crates",
+    "site": "rust"
+  },
+  {
+    "entry": "zero-downtime updates",
+    "q": "update an app without downtime",
+    "site": "kubernetes"
+  }
+]
