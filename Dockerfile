@@ -1,5 +1,7 @@
 # The API: docker build --target api .
-FROM golang:1.27.5-alpine@sha256:5f45016684b61f62471a0fb44e9f5db16a4583df2cd2897c8e601123415c124d AS build
+FROM golang:1.27.5-alpine@sha256:5f45016684b61f62471a0fb44e9f5db16a4583df2cd2897c8e601123415c124d AS go
+
+FROM go AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
@@ -13,11 +15,11 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
     go build -trimpath -ldflags "-s -w -X main.version=$VERSION" -o /hse ./cmd/hse && \
     go build -trimpath -ldflags "-s -w" -o /testsite ./test/site/cmd
 
-# Uses data/index.bin if it is there, and downloads the released file if not. Both must match the pinned hash.
-FROM build AS index
+# Downloads the released index, which must match the pinned hash. Code changes do not repeat this.
+FROM go AS index
 COPY scripts/index.sh scripts/index.sha256 /index/scripts/
-COPY NOTICE data/index.bi[n] /index/data/
 RUN /index/scripts/index.sh
+COPY NOTICE /index/data/
 
 # A small website with traps and a stand-in for the AI provider, for tests only.
 FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab AS testsite

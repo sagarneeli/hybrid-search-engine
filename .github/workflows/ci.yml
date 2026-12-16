@@ -60,9 +60,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with: { path: data/index.bin, key: "index-${{ hashFiles('scripts/index.sha256') }}" }
-      - run: scripts/index.sh
+      # Nothing is prepared first, so this also proves that a fresh clone builds.
       - run: $COMPOSE build
       - run: docker save --output "$RUNNER_TEMP/images.tar" hybrid-search-engine-api hybrid-search-engine-web hybrid-search-engine-site
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -6,7 +6,6 @@
 !test/site
 !scripts
 !NOTICE
-!data/index.bin
 !eval
 !web
 **/node_modules
