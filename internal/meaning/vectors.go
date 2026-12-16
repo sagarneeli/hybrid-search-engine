@@ -80,8 +80,8 @@ func (v *Vectors) similarity(q []int8, scale float32, doc int) float32 {
 	return float32(dot(q, v.data[doc*v.dims:(doc+1)*v.dims])) * scale * v.scales[doc]
 }
 
-// dot adds eight products at a time, which is about twice as fast as a plain loop.
-func dot(a, b []int8) int32 {
+// plainDot adds eight products at a time, which is about twice as fast as a simple loop.
+func plainDot(a, b []int8) int32 {
 	var s0, s1, s2, s3 int32
 	for len(a) >= 8 && len(b) >= 8 {
 		s0 += int32(a[0])*int32(b[0]) + int32(a[4])*int32(b[4])

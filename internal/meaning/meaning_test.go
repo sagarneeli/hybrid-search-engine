@@ -87,6 +87,25 @@ func sentencesFor(n int) []string {
 	return out
 }
 
+func TestDotIsExact(t *testing.T) {
+	random := rand.New(rand.NewPCG(1, 2))
+	for n := range 300 {
+		a, b, low := make([]int8, n), make([]int8, n), make([]int8, n)
+		want, most := int32(0), int32(0)
+		for i := range n {
+			a[i], b[i], low[i] = int8(random.IntN(256)-128), int8(random.IntN(256)-128), -128
+			want += int32(a[i]) * int32(b[i])
+			most += 128 * 128
+		}
+		if got := dot(a, b); got != want {
+			t.Fatalf("%d numbers: got %d, want %d", n, got, want)
+		}
+		if got := dot(low, low); got != most {
+			t.Fatalf("%d lowest numbers: got %d, want %d", n, got, most)
+		}
+	}
+}
+
 func TestEightBitsKeepOrder(t *testing.T) {
 	m := model(t)
 	small := m.Compact(256)
