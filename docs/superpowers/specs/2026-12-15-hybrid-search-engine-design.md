@@ -168,7 +168,7 @@ While the server wakes, the page shows example questions with saved results, lab
 
 - 120 questions, 24 per site, written before tuning. Half are used for tuning and half only for the final result.
 - Each has one or more correct passages chosen by reading the site, not by looking at our results. Question types: exact term, plain-language question and different wording from the page.
-- Claude writes the questions and correct passages, and the README says so. The owner may review a sample.
+- An AI assistant writes the questions and correct passages, and the README says so. The owner may review a sample.
 - Reported for keyword, meaning and combined: nDCG@10, MRR@10 and recall@20, with bootstrap 95% intervals. all-MiniLM-L6-v2 is measured offline as a reference.
 
 **First task and gate:** build a small version on this test before any interface. Combined search must score at least as high as keyword search on nDCG@10 for the tuning half. If it does not after tuning, return to the owner with the numbers. Final results are published whichever method wins.

@@ -10,7 +10,7 @@ Search five sets of technical documentation, and see exactly why each page ranks
 
 - **Three ways to search.** By keyword, by meaning, or both combined, over 3,297 pages from the Go, Kubernetes, PostgreSQL, Python and Rust documentation.
 - **Every score explained.** Each result shows the points each word earned, how close its meaning is, and how the two ranks add up.
-- **AI answers that are checked.** Each sentence must name its source, and every number and code word in it must appear there. If one fails, the AI text is removed and the best matching sentences are highlighted instead.
+- **AI answers that are checked.** Each sentence must name its source, and every number and recognized code word in it must appear there. If one fails, the AI text is removed and the best matching sentences are highlighted instead.
 - **A live, polite crawler.** Start a crawl of up to 30 pages, watch eight workers take turns, then search what they read.
 - **Published test results**, including every question where combined search loses.
 
@@ -137,15 +137,16 @@ All are optional environment variables for the API.
 ## Limitations
 
 - The index is a copy from 2026-12-16. Pages may have changed since.
-- The questions were written and judged by one person, and 60 are few. Small differences may be chance.
-- The check on AI answers catches invented sources, numbers and names. It cannot tell whether a sentence reads its source correctly.
+- An AI assistant wrote the questions and chose the pages that answer them. No person has checked them.
+- 60 questions are few. Small differences may be chance.
+- The check on AI answers catches invented sources, numbers and most code words. It misses plain names, words in capitals and flags with one dash. It cannot tell whether a sentence reads its source correctly.
 - Free AI models are often busy.
 - Live crawls only visit the five sites, one crawl at a time. Their pages are kept for 30 minutes.
 - Limits and crawls are kept in memory, so the API must run as a single instance, and a restart clears them.
 
 ## Privacy
 
-No accounts, cookies or visitor analytics. The API does not log questions or addresses. A question goes to an AI provider only when you press the button, and only to providers that say they do not collect prompts.
+No accounts, cookies or visitor analytics. The app does not log questions or addresses, but its hosting companies may keep their own request logs. A question goes to an AI provider only when you press the button, and only to providers that say they do not collect prompts.
 
 ## Credits
 

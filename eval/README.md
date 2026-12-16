@@ -10,4 +10,4 @@
 
 Each kind has eight questions per site. Half of them (`tune`) may be used to choose settings. The other half (`final`) is used once, to report results.
 
-`correct` lists the pages that answer the question. They were chosen by reading the pages, by the same person who built the search. Another reader might accept other pages too, so the scores compare methods with each other. They don't measure how often real visitors are happy.
+`correct` lists the pages that answer the question. An AI assistant wrote the questions and chose these pages by reading them. It also worked on the search, so this is not an independent test, and no person has checked it. Another reader might accept other pages too, so the scores compare methods with each other. They don't measure how often real visitors are happy.

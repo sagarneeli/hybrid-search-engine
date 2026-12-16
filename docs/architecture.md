@@ -56,12 +56,12 @@ sequenceDiagram
   Note over A,P: If a check fails, the text is removed and<br/>the best sentences are highlighted
 ```
 
-A sentence passes if it names one of the six passages, and every number and code word in it appears in a passage it names. Text on a page that tries to instruct the model meets the same check.
+A sentence passes if it names one of the six passages, and every number and recognized code word in it appears in a passage it names. Code words are those in code marks, or with digits, underscores, inner capitals and similar signs. Text on a page that tries to instruct the model meets the same check.
 
 ## Limits and safety
 
 - A question has at most 200 characters. Each visitor gets 60 searches a minute, five answers an hour and one crawl every ten minutes.
-- Addresses stay in memory and are never logged. Neither are questions.
+- The app keeps addresses in memory and never logs them. It does not log questions either. Hosting companies may keep their own request logs.
 - The image has no shell and runs as a non-root user. Under Compose its file system is read-only.
 - Pages are stored as plain text, never as HTML, so nothing from a crawled site can run in a visitor's browser.
 
