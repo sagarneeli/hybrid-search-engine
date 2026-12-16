@@ -16,7 +16,7 @@ services:
       - key: OPENROUTER_API_KEY
         sync: false
       - key: ALLOWED_ORIGINS
-        value: https://hybrid-search-engine.vercel.app
+        value: https://hybrid-search-engine-nu.vercel.app
       # Render's edge sets this header itself.
       - key: VISITOR_HEADER
         value: cf-connecting-ip
