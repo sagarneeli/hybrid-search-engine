@@ -2,7 +2,6 @@ package meaning
 
 import (
 	"encoding/binary"
-	"encoding/gob"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -10,7 +9,8 @@ import (
 	"math"
 	"os"
 	"path/filepath"
-	"unsafe"
+
+	"github.com/sagarneeli/hybrid-search-engine/internal/raw"
 )
 
 // Model holds one full-precision vector for each word piece.
@@ -132,34 +132,24 @@ func (c *Compact) Embed(text string) []float32 {
 	return unit(out)
 }
 
-type compactFile struct {
+// CompactData is how a Compact is saved.
+type CompactData struct {
 	Dims   int
 	Words  []string
-	Scales []float32
+	Scales []byte
 	Rows   []byte
 }
 
-func (c *Compact) Save(w io.Writer) error {
-	return gob.NewEncoder(w).Encode(compactFile{c.dims, c.list, c.scales, asBytes(c.rows)})
+func (c *Compact) Data() CompactData {
+	return CompactData{c.dims, c.list, raw.Bytes(c.scales), raw.Bytes(c.rows)}
 }
 
-func OpenCompact(r io.Reader) (*Compact, error) {
-	var f compactFile
-	if err := gob.NewDecoder(r).Decode(&f); err != nil {
-		return nil, err
+func FromCompactData(d CompactData) (*Compact, error) {
+	scales, rows := raw.Numbers[float32](d.Scales), raw.Numbers[int8](d.Rows)
+	if d.Dims <= 0 || len(scales) != len(d.Words) || len(rows) != d.Dims*len(d.Words) {
+		return nil, errors.New("the model data is damaged")
 	}
-	if f.Dims <= 0 || len(f.Scales) != len(f.Words) || len(f.Rows) != f.Dims*len(f.Words) {
-		return nil, errors.New("the model file is damaged")
-	}
-	return &Compact{newWordPieces(f.Words), f.Words, f.Dims, f.Scales, asNumbers(f.Rows)}, nil
-}
-
-// asBytes and asNumbers view the same memory, because both types are one byte.
-func asBytes(x []int8) []byte {
-	return unsafe.Slice((*byte)(unsafe.Pointer(unsafe.SliceData(x))), len(x))
-}
-func asNumbers(x []byte) []int8 {
-	return unsafe.Slice((*int8)(unsafe.Pointer(unsafe.SliceData(x))), len(x))
+	return &Compact{newWordPieces(d.Words), d.Words, d.Dims, scales, rows}, nil
 }
 
 // unit scales v in place to length 1. Zeros stay zeros.

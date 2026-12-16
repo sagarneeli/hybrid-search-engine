@@ -1,7 +1,6 @@
 package main
 
 import (
-	"bufio"
 	"context"
 	"encoding/json"
 	"flag"
@@ -71,7 +70,7 @@ func crawlCommand(ctx context.Context, args []string) error {
 		return err
 	}
 	for id, pages := range bySite {
-		if err := savePages(filepath.Join(*out, id+".jsonl"), pages); err != nil {
+		if err := sites.SavePages(*out, id, pages); err != nil {
 			return err
 		}
 	}
@@ -81,23 +80,4 @@ func crawlCommand(ctx context.Context, args []string) error {
 	}
 	fmt.Printf("saved %v in %v\n", m.Pages, time.Since(started).Round(time.Second))
 	return os.WriteFile(filepath.Join(*out, "manifest.json"), append(text, '\n'), 0o644)
-}
-
-func savePages(path string, pages []page.Page) error {
-	f, err := os.Create(path)
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-	w := bufio.NewWriter(f)
-	encoder := json.NewEncoder(w)
-	for _, p := range pages {
-		if err := encoder.Encode(p); err != nil {
-			return err
-		}
-	}
-	if err := w.Flush(); err != nil {
-		return err
-	}
-	return f.Close()
 }

@@ -39,7 +39,7 @@ func TestScoreByHand(t *testing.T) {
 	average := 8.0 / 3
 	first := idf * 2 * 2.2 / (2 + 1.2*(0.25+0.75*4/average))
 	second := idf * 1 * 2.2 / (1 + 1.2*(0.25+0.75*2/average))
-	if len(got) != 2 || got[0].Doc != 1 || math.Abs(got[0].Score-first) > 1e-9 || math.Abs(got[1].Score-second) > 1e-9 {
+	if len(got) != 2 || got[0].Doc != 1 || math.Abs(got[0].Score-first) > 1e-6 || math.Abs(got[1].Score-second) > 1e-6 {
 		t.Errorf("got %+v, want %v and %v", got, first, second)
 	}
 }

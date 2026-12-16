@@ -2,7 +2,10 @@ package meaning
 
 import (
 	"cmp"
+	"errors"
 	"slices"
+
+	"github.com/sagarneeli/hybrid-search-engine/internal/raw"
 )
 
 // Vectors holds one packed vector for each passage.
@@ -24,6 +27,24 @@ func (v *Vectors) Add(vector []float32) {
 	row, scale := pack(vector[:v.dims])
 	v.data = append(v.data, row...)
 	v.scales = append(v.scales, scale)
+}
+
+// VectorData is how Vectors are saved.
+type VectorData struct {
+	Dims         int
+	Scales, Rows []byte
+}
+
+func (v *Vectors) Data() VectorData {
+	return VectorData{v.dims, raw.Bytes(v.scales), raw.Bytes(v.data)}
+}
+
+func FromVectorData(d VectorData) (*Vectors, error) {
+	v := &Vectors{d.Dims, raw.Numbers[float32](d.Scales), raw.Numbers[int8](d.Rows)}
+	if d.Dims <= 0 || len(v.data) != d.Dims*len(v.scales) {
+		return nil, errors.New("the vector data is damaged")
+	}
+	return v, nil
 }
 
 func (v *Vectors) Len() int { return len(v.scales) }

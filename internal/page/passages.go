@@ -14,10 +14,10 @@ type Passage struct {
 }
 
 const (
-	minWords    = 80
-	targetWords = 200
 	maxCode     = 400
 	maxSentence = 100
+	// scrap is too short to answer anything, such as a date or a lone link.
+	scrap = 8
 )
 
 // unit is the smallest piece a passage is built from: a sentence or a code sample.
@@ -29,15 +29,18 @@ type unit struct {
 	starts bool
 }
 
-// Passages splits a page at its headings, then into pieces of about 200 words.
-func Passages(p Page) []Passage {
+// Passages splits a page at its headings, then into pieces of about the given number of words.
+func Passages(p Page, words int) []Passage {
 	var out []Passage
 	for start := 0; start < len(p.Blocks); {
 		end := start + 1
 		for end < len(p.Blocks) && slices.Equal(p.Blocks[end].Headings, p.Blocks[start].Headings) {
 			end++
 		}
-		for _, group := range groups(units(p.Blocks[start:end])) {
+		for _, group := range groups(units(p.Blocks[start:end]), words) {
+			if size(group) < scrap && !hasCode(group) || isLinkList(p.Blocks[start].Headings) {
+				continue
+			}
 			out = append(out, Passage{Title: p.Title, Headings: p.Blocks[start].Headings, Text: join(group)})
 		}
 		start = end
@@ -61,11 +64,12 @@ func units(blocks []Block) []unit {
 	return out
 }
 
-func groups(all []unit) [][]unit {
+func groups(all []unit, target int) [][]unit {
+	least := target * 2 / 5
 	var out [][]unit
 	var current []unit
 	for _, u := range all {
-		if size(current) >= minWords && size(current)+u.words > limit(append(slices.Clip(current), u)) {
+		if size(current) >= least && size(current)+u.words > limit(append(slices.Clip(current), u), target) {
 			out = append(out, current)
 			current = nil
 		}
@@ -75,10 +79,10 @@ func groups(all []unit) [][]unit {
 		return out
 	}
 	// A short ending borrows from the passage before it.
-	for len(out) > 0 && size(current) < minWords {
+	for len(out) > 0 && size(current) < least {
 		before := out[len(out)-1]
 		moved := before[len(before)-1]
-		if moved.code || size(before)-moved.words < minWords {
+		if moved.code || size(before)-moved.words < least {
 			break
 		}
 		out[len(out)-1] = before[:len(before)-1]
@@ -88,11 +92,20 @@ func groups(all []unit) [][]unit {
 }
 
 // limit lets code stay with the words that introduce it.
-func limit(group []unit) int {
-	if slices.ContainsFunc(group, func(u unit) bool { return u.code }) {
+func limit(group []unit, target int) int {
+	if hasCode(group) {
 		return maxCode
 	}
-	return targetWords
+	return target
+}
+
+func hasCode(group []unit) bool {
+	return slices.ContainsFunc(group, func(u unit) bool { return u.code })
+}
+
+// isLinkList finds the closing section that only points to other pages.
+func isLinkList(headings []string) bool {
+	return len(headings) > 0 && slices.Contains([]string{"What's next", "What’s next"}, headings[len(headings)-1])
 }
 
 func size(group []unit) int {

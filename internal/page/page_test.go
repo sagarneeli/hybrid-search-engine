@@ -70,8 +70,8 @@ func extract(t testing.TB, body string) Page {
 }
 
 func TestHeadingPathIsKept(t *testing.T) {
-	p := extract(t, "<h1>Resource Management</h1><p>Intro text.</p><h2>Units</h2><p>One.</p><h2>Requests and limits<a href='#x'>#</a></h2><p>Two.</p>")
-	got := Passages(p)
+	p := extract(t, "<h1>Resource Management</h1><p>Intro text.</p><h2>Units</h2><p>One.</p><h2>Requests and limits<a href='#x'>#</a></h2><p>"+words(10, "Two.")+"</p>")
+	got := Passages(p, 200)
 	last := got[len(got)-1]
 	if fmt.Sprint(last.Headings) != "[Resource Management Requests and limits]" || last.Title != "Resource Management" {
 		t.Fatalf("got %q under %q", last.Headings, last.Title)
@@ -80,14 +80,14 @@ func TestHeadingPathIsKept(t *testing.T) {
 
 func TestCodeBlocksStayWhole(t *testing.T) {
 	lines := func(n int) string { return strings.Repeat("a b c d e f g h i j\n", n/10) }
-	whole := Passages(extract(t, "<h1>T</h1><p>Run this:</p><pre>"+lines(350)+"</pre><p>"+words(150, "after.")+"</p>"))
+	whole := Passages(extract(t, "<h1>T</h1><p>Run this:</p><pre>"+lines(350)+"</pre><p>"+words(150, "after.")+"</p>"), 200)
 	if n := strings.Count(whole[0].Text, "a b c d e f g h i j\n"); n != 35 {
 		t.Errorf("a 350-word code block was split: %d of 35 lines", n)
 	}
 	if !strings.HasPrefix(whole[0].Text, "Run this:") {
 		t.Errorf("the code lost its introduction: %.60q", whole[0].Text)
 	}
-	split := Passages(extract(t, "<h1>T</h1><pre>"+lines(500)+"</pre>"))
+	split := Passages(extract(t, "<h1>T</h1><pre>"+lines(500)+"</pre>"), 200)
 	if len(split) != 2 {
 		t.Fatalf("a 500-word code block gave %d passages, want 2", len(split))
 	}
@@ -109,13 +109,13 @@ func TestPassageSize(t *testing.T) {
 		paragraphs += "<p>" + words(7+i%23, "word") + ". " + words(5+i%11, "more") + ".</p>"
 	}
 	for _, body := range []string{paragraphs, "<p>" + words(1000, "unbroken") + "</p>", "<p>" + words(210, "a") + ". " + words(60, "b") + ".</p>"} {
-		for i, s := range Passages(extract(t, "<h1>T</h1>"+body)) {
+		for i, s := range Passages(extract(t, "<h1>T</h1>"+body), 200) {
 			if n := len(strings.Fields(s.Text)); n < 80 || n > 260 {
 				t.Errorf("passage %d has %d words", i, n)
 			}
 		}
 	}
-	if got := Passages(extract(t, "<h1>T</h1><p>Short.</p>")); len(got) != 1 || got[0].Text != "Short." {
+	if got := Passages(extract(t, "<h1>T</h1><p>A short page still becomes one whole passage.</p>"), 200); len(got) != 1 || got[0].Text != "A short page still becomes one whole passage." {
 		t.Errorf("a short section should stay as it is: %+v", got)
 	}
 }
@@ -143,7 +143,7 @@ func FuzzExtract(f *testing.F) {
 	f.Fuzz(func(t *testing.T, html []byte) {
 		p, err := Extract("https://example.com/", html)
 		if err == nil {
-			Passages(p)
+			Passages(p, 200)
 		}
 	})
 }
@@ -163,5 +163,18 @@ func TestPageFurnitureIsLeftOut(t *testing.T) {
 	}
 	if len(p.Links) != 6 {
 		t.Errorf("links should still be followed: %v", p.Links)
+	}
+}
+
+func TestScrapsAreNotPassages(t *testing.T) {
+	p := Page{Title: "T", Blocks: []Block{
+		{Headings: []string{"T", "Intro"}, Text: "Just use the download steps."},
+		{Headings: []string{"T", "Run"}, Text: "go test ./...", Code: true},
+		{Headings: []string{"T", "Flag"}, Text: "Flag declarations now panic if a name is not valid."},
+		{Headings: []string{"T", "What's next"}, Text: "Learn more about labels, selectors, nodes, pods, services and other things."},
+	}}
+	got := Passages(p, 200)
+	if len(got) != 2 || got[0].Headings[1] != "Run" || got[1].Headings[1] != "Flag" {
+		t.Errorf("got %+v", got)
 	}
 }

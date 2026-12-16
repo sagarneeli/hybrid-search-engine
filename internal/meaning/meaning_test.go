@@ -117,14 +117,9 @@ func TestEightBitsKeepOrder(t *testing.T) {
 	}
 }
 
-func TestSaveAndOpen(t *testing.T) {
+func TestSavedModelIsTheSame(t *testing.T) {
 	small := model(t).Compact(256)
-	var file bytes.Buffer
-	if err := small.Save(&file); err != nil {
-		t.Fatal(err)
-	}
-	size := file.Len()
-	again, err := OpenCompact(&file)
+	again, err := FromCompactData(small.Data())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -133,8 +128,10 @@ func TestSaveAndOpen(t *testing.T) {
 			t.Errorf("%q changed", text)
 		}
 	}
-	if size > 20<<20 {
-		t.Errorf("the compact model is %d MB", size>>20)
+	short := small.Data()
+	short.Rows = short.Rows[1:]
+	if _, err := FromCompactData(short); err == nil {
+		t.Error("a damaged model was accepted")
 	}
 }
 

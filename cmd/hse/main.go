@@ -14,9 +14,10 @@ func main() {
 	defer stop()
 	commands := map[string]func(context.Context, []string) error{
 		"crawl": crawlCommand,
+		"index": indexCommand,
 	}
 	if len(os.Args) < 2 || commands[os.Args[1]] == nil {
-		fmt.Fprintln(os.Stderr, "usage: hse crawl [flags]")
+		fmt.Fprintln(os.Stderr, "usage: hse crawl|index [flags]")
 		os.Exit(2)
 	}
 	if err := commands[os.Args[1]](ctx, os.Args[2:]); err != nil {
