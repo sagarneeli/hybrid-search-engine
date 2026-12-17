@@ -2,6 +2,8 @@
 
 Search five sets of technical documentation, and see exactly why each page ranks where it does.
 
+**[Open the live app](https://hybrid-search-engine-nu.vercel.app)** · No sign-up · Light and dark, desktop, tablet and phone
+
 ![Searching, comparing methods and watching a live crawl](docs/images/demo.gif)
 
 [![CI](https://github.com/sagarneeli/hybrid-search-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/sagarneeli/hybrid-search-engine/actions/workflows/ci.yml)
@@ -86,9 +88,11 @@ Measured on 2026-12-16 in Docker on an Apple M1, with one processor and 512 MB f
 | Page map with 30 pages, per frame | 16.7 ms | 16.7 ms | 16.8 ms | p95 at most 16.7 ms |
 
 - On GitHub's test machine, a faster Intel or AMD server, the same search takes 1.7 ms (p50), 2.2 ms (p95) and 2.5 ms (p99).
+- On the live site, a search takes 40 ms (p50) and 50 ms (p95) from a home connection, network included (39 searches).
+- The free server sleeps when nobody uses it. Waking took 12 seconds when measured.
 - Memory stays at or under 300 MiB, even while crawling very large pages. The target is 350.
 - Without its polite waiting, the crawler reads about 2,800 pages a second from a local test site. It never does that to a real one.
-- Lighthouse on mobile: performance 95 (median of 3, from 63 to 100), accessibility 100.
+- Lighthouse on mobile, live site: performance 100 and accessibility 100 (median of 5).
 - The first sentence of an AI answer took 1.1 to 2.2 s in a small trial. The 400 ms goal is **missed**, so results are on the page first.
 
 ## Tests
@@ -110,6 +114,11 @@ cd web && npm ci && npm test
 docker compose -f docker-compose.yml -f test/compose.yml up --build --wait
 (cd test/containers && go test ./...)
 (cd web && npx playwright test)
+
+# The live site, leaving out real crawls and AI answers
+cd web
+LIVE=1 BASE_URL=https://hybrid-search-engine-nu.vercel.app npx playwright test --workers=1 \
+  --grep-invert 'cites its sources|invented number|watch a crawl|stops when asked|without the AI model'
 ```
 
 ## Build your own index

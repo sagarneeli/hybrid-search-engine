@@ -5,6 +5,8 @@ import { expect, test as base, type Page } from "@playwright/test";
 export const test = base.extend<{ seed: string }>({
   seed: ["http://site:8000/manual/0", { option: true }],
   page: async ({ page, seed }, use) => {
+    // LIVE=1 tests a real site as an ordinary visitor. Leave out the tests that need the test website.
+    if (process.env.LIVE) return use(page);
     // The server only accepts real addresses here.
     const visitor = `10.${[0, 0, 0].map(() => Math.floor(Math.random() * 256)).join(".")}`;
     await page.route("**/v1/**", (route) => route.continue({ headers: { ...route.request().headers(), "x-test-visitor": visitor } }));
@@ -23,7 +25,8 @@ export { expect };
 export const results = (page: Page) => page.getByRole("list", { name: "Results" });
 
 export const problem = (status: number, code: string, message: string, headers = {}) =>
-  ({ status, headers, contentType: "application/json", body: JSON.stringify({ error: { code, message } }) });
+  // The real API exposes this too. Without it, a website on another address cannot read Retry-After.
+  ({ status, headers: { "Access-Control-Expose-Headers": "Retry-After", ...headers }, contentType: "application/json", body: JSON.stringify({ error: { code, message } }) });
 
 /** The page has no accessibility faults that axe can see, and nothing sticks out sideways. */
 export async function sound(page: Page) {
