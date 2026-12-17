@@ -88,8 +88,9 @@ typography:
     fontWeight: 400
 rounded:
   xs: "2px"
-  sm: "4px"
-  md: "6px"
+  sm: "10px"
+  md: "13px"
+  lg: "16px"
 spacing:
   xs: "0.5rem"
   sm: "0.75rem"
@@ -107,10 +108,10 @@ components:
     backgroundColor: "{colors.marker}"
     textColor: "{colors.marker-ink}"
     rounded: "{rounded.sm}"
-    padding: "0 1.1rem"
+    padding: "0 1.25rem"
   mode-option:
-    backgroundColor: "{colors.cloth}"
-    textColor: "{colors.cloth-ink}"
+    backgroundColor: "{colors.cloth-deep}"
+    textColor: "{colors.cloth-soft}"
     typography: "{typography.control}"
     padding: "0.55rem 0.9rem"
   mode-option-hover:
@@ -130,19 +131,19 @@ components:
     backgroundColor: "{colors.cloth}"
     textColor: "{colors.cloth-ink}"
     rounded: "{rounded.md}"
-    padding: "0.65rem 1rem"
+    padding: "0.7rem 1.25rem"
   button-primary-hover:
     backgroundColor: "{colors.cloth-deep}"
   button-plain:
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
-    padding: "0.65rem 1rem"
+    padding: "0.7rem 1.25rem"
   button-plain-hover:
     backgroundColor: "{colors.chosen}"
   panel:
     backgroundColor: "{colors.sheet}"
-    rounded: "{rounded.md}"
-    padding: "1.25rem"
+    rounded: "{rounded.lg}"
+    padding: "1.35rem"
   rank-button-selected:
     backgroundColor: "{colors.chosen}"
     typography: "{typography.label}"
@@ -252,34 +253,35 @@ Spacing is tight inside an item and wider between groups: 0.5rem to 1rem within,
 The system is flat and uses no shadows to raise anything. Depth comes from tone: cloth, then paper, then the lighter sheet with a thin border. In the dark theme the sheet is also lighter than the paper. The label on the crawl map floats by swapping ink and paper.
 
 ### Named Rules
-**The Flat Page Rule.** Separate surfaces with tone and a 1px border, never with a drop shadow.
+**The Flat Page Rule.** Separate surfaces with tone and a 1px border, never with a drop shadow. Only an open menu casts one, because it floats above the page for a moment.
 
 ## Shapes
 
-Corners are small: 6px for panels, fields and main buttons, 4px for controls inside them, and 2px for swatches and highlights. Bars are square where they start and rounded (3px) where they end. Borders are 1px.
+Corners are soft: 14px to 18px for panels and open menus, 12px to 14px for fields and main buttons, about 10px for controls inside them, and 2px for swatches and highlights. Bars are square where they start and rounded (3px) where they end. Borders are 1px.
 
 The recurring shape is the dotted leader, a row of small round dots on a 7px step, sitting at the text baseline. The lines between pages on the crawl map use the same color and a similar dotted stroke.
 
 ## Components
 
 ### Buttons
-- **Search:** highlighter yellow with dark text, set 4px inside the search field. It darkens slightly on hover.
-- **Primary:** petrol cloth with a thin index-blue border, 600 weight. It moves to deep cloth on hover. Used for the main action on paper, such as starting a crawl.
-- **Plain:** ink text with a soft-ink border, and the chosen tint on hover. Used for the second choice beside a primary button.
+- **Shape:** 10px to 12px corners. A press shrinks the button slightly.
+- **Search:** highlighter yellow with dark text, set 5px inside the search field. It darkens slightly on hover.
+- **Primary:** petrol cloth with light text on paper, and pale cloth ink with dark text in the dark theme, 600 weight, no border. Used for the main action on paper, such as starting a crawl.
+- **Plain:** ink text with a mid-gray edge, and the chosen tint on hover. Used for the second choice beside a primary button.
 - **Text:** index blue and underlined. The underline thickens on hover.
 - **Focus:** a 3px ring, keyword blue on paper and highlighter yellow on cloth.
 - **Working:** the label says what is happening, such as "Starting…".
 
 ### Cards / Containers
-- **Corner Style:** 6px.
+- **Corner Style:** 14px to 18px.
 - **Background:** the lighter sheet, with a hairline border and no shadow.
 - **Internal Padding:** 1rem to 1.25rem.
 - **Use:** answers, notices and the ranking explanation. Results are not cards. They sit on the page with a hairline between them.
 
 ### Inputs / Fields
 - **Search field:** a lighter sheet on cloth with no border. The whole field, button included, gets the yellow focus ring.
-- **Search modes:** three joined options in one outline. The selected one fills with cloth ink and turns bold.
-- **Menus:** native menus. On cloth they take the cloth color, and on paper the sheet color with a soft-ink border.
+- **Search modes:** three options in a deep cloth tray with 13px corners. The selected one fills with cloth ink and turns bold.
+- **Menus:** real select elements with a drawn arrow. On cloth they sit in deep cloth. In the crawl setup they are borderless rows of one panel, and take the chosen tint on hover. An open menu is a floating sheet with 16px corners, 2.5rem rows and a check mark. Browsers that cannot style an open menu show their own.
 
 ### Navigation
 The site name is at the left in serif. Links are faded cloth ink, with a deep cloth background on hover. The current page is bold with a 3px yellow underline. A moon or sun button switches the theme, and the choice is remembered.
@@ -314,7 +316,7 @@ Motion only explains a change. The chevron turns in 0.2s, a small bar fills for 
 - **Do** give every drawing, such as the crawl map, an equivalent in words.
 
 ### Don't:
-- **Don't** use drop shadows to lift panels or buttons.
+- **Don't** use drop shadows to lift panels or buttons. Open menus are the one exception.
 - **Don't** use yellow for text on paper. Put dark text on yellow instead.
 - **Don't** use the striped pattern for anything except meaning search.
 - **Don't** rely on color alone to tell two methods apart.
