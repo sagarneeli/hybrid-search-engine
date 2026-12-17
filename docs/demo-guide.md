@@ -1,6 +1,6 @@
 # Two-minute demo
 
-There is nothing to sign in to.
+Open https://hybrid-search-engine-nu.vercel.app. There is nothing to sign in to.
 
 1. **Pick an entry from the index**, such as *memory limits for pods*. Each one is a working question.
 2. **Read "Why this ranks first".** Solid blue is keyword, striped plum is meaning. The parts add up to the score. On a phone or tablet, press **Why?** under a result.
