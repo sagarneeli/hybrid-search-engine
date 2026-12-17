@@ -138,7 +138,7 @@ All are optional environment variables for the API.
 |---|---|---|
 | `OPENROUTER_API_KEY` | none | Turns on AI answers. Compose reads it from a `.env` file, which Git ignores. |
 | `OPENROUTER_MODEL` | three free models | Comma-separated, tried in order. See [how they were chosen](docs/decisions/model.md). |
-| `ANSWER_DAILY_LIMIT` | 20 | AI answers a day for everyone together |
+| `ANSWER_DAILY_LIMIT` | 15 | AI answers a day for everyone together |
 | `ALLOWED_ORIGINS` | localhost | Websites that may call the API |
 | `VISITOR_HEADER` | none | Header holding the visitor's address. It must be one your proxy sets and visitors cannot forge. |
 | `CRAWLER_HOME` | none | Page that tells site owners about the crawler |

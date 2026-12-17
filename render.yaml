@@ -21,7 +21,7 @@ services:
       - key: VISITOR_HEADER
         value: cf-connecting-ip
       - key: ANSWER_DAILY_LIMIT
-        value: "20"
+        value: "15"
       # Tells site owners who is crawling.
       - key: CRAWLER_HOME
         value: https://github.com/sagarneeli/hybrid-search-engine

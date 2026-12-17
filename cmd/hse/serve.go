@@ -67,7 +67,7 @@ func serveCommand(ctx context.Context, args []string) error {
 	}
 	log.Info("index loaded", "id", index.ID(), "pages", index.Pages(), "passages", index.Passages(), "ms", time.Since(started).Milliseconds())
 
-	daily, err := strconv.Atoi(cmp.Or(os.Getenv("ANSWER_DAILY_LIMIT"), "20"))
+	daily, err := strconv.Atoi(cmp.Or(os.Getenv("ANSWER_DAILY_LIMIT"), "15"))
 	if err != nil {
 		return fmt.Errorf("ANSWER_DAILY_LIMIT: %w", err)
 	}
