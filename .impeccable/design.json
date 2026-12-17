@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T18:57:41.063Z",
+  "generatedAt": "2026-12-17T02:35:56.688Z",
   "title": "Design System: Hybrid Search Engine",
   "extensions": {
     "colorMeta": {
@@ -483,6 +483,126 @@
           "oklch(84% 0.020 237)",
           "oklch(95% 0.008 237)"
         ]
+      },
+      "edge": {
+        "role": "neutral",
+        "displayName": "Edge Gray",
+        "canonical": "#7d909c",
+        "tonalRamp": [
+          "oklch(15% 0.014 236)",
+          "oklch(26% 0.021 236)",
+          "oklch(38% 0.028 236)",
+          "oklch(49% 0.028 236)",
+          "oklch(61% 0.028 236)",
+          "oklch(72% 0.024 236)",
+          "oklch(84% 0.018 236)",
+          "oklch(95% 0.007 236)"
+        ]
+      },
+      "edge-dark": {
+        "role": "neutral",
+        "displayName": "Edge Gray (dark theme)",
+        "canonical": "#647a88",
+        "tonalRamp": [
+          "oklch(15% 0.017 236)",
+          "oklch(26% 0.025 236)",
+          "oklch(38% 0.034 236)",
+          "oklch(49% 0.034 236)",
+          "oklch(61% 0.034 236)",
+          "oklch(72% 0.029 236)",
+          "oklch(84% 0.021 236)",
+          "oklch(95% 0.008 236)"
+        ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Action",
+        "canonical": "#123a4f",
+        "tonalRamp": [
+          "oklch(15% 0.029 235)",
+          "oklch(26% 0.043 235)",
+          "oklch(38% 0.058 235)",
+          "oklch(49% 0.058 235)",
+          "oklch(61% 0.058 235)",
+          "oklch(72% 0.049 235)",
+          "oklch(84% 0.036 235)",
+          "oklch(95% 0.014 235)"
+        ]
+      },
+      "action-dark": {
+        "role": "primary",
+        "displayName": "Action (dark theme)",
+        "canonical": "#cfe3ec",
+        "tonalRamp": [
+          "oklch(15% 0.012 226)",
+          "oklch(26% 0.018 226)",
+          "oklch(38% 0.025 226)",
+          "oklch(49% 0.025 226)",
+          "oklch(61% 0.025 226)",
+          "oklch(72% 0.021 226)",
+          "oklch(84% 0.015 226)",
+          "oklch(95% 0.006 226)"
+        ]
+      },
+      "action-ink": {
+        "role": "primary",
+        "displayName": "Action Ink",
+        "canonical": "#eef6f8",
+        "tonalRamp": [
+          "oklch(15% 0.004 214)",
+          "oklch(26% 0.007 214)",
+          "oklch(38% 0.009 214)",
+          "oklch(49% 0.009 214)",
+          "oklch(61% 0.009 214)",
+          "oklch(72% 0.008 214)",
+          "oklch(84% 0.006 214)",
+          "oklch(95% 0.002 214)"
+        ]
+      },
+      "action-ink-dark": {
+        "role": "primary",
+        "displayName": "Action Ink (dark theme)",
+        "canonical": "#0c2230",
+        "tonalRamp": [
+          "oklch(15% 0.019 239)",
+          "oklch(26% 0.029 239)",
+          "oklch(38% 0.039 239)",
+          "oklch(49% 0.039 239)",
+          "oklch(61% 0.039 239)",
+          "oklch(72% 0.033 239)",
+          "oklch(84% 0.024 239)",
+          "oklch(95% 0.009 239)"
+        ]
+      },
+      "action-hover": {
+        "role": "primary",
+        "displayName": "Action Hover",
+        "canonical": "#0c2c3d",
+        "tonalRamp": [
+          "oklch(15% 0.024 236)",
+          "oklch(26% 0.036 236)",
+          "oklch(38% 0.048 236)",
+          "oklch(49% 0.048 236)",
+          "oklch(61% 0.048 236)",
+          "oklch(72% 0.042 236)",
+          "oklch(84% 0.030 236)",
+          "oklch(95% 0.012 236)"
+        ]
+      },
+      "action-hover-dark": {
+        "role": "primary",
+        "displayName": "Action Hover (dark theme)",
+        "canonical": "#e6f1f6",
+        "tonalRamp": [
+          "oklch(15% 0.007 227)",
+          "oklch(26% 0.010 227)",
+          "oklch(38% 0.014 227)",
+          "oklch(49% 0.014 227)",
+          "oklch(61% 0.014 227)",
+          "oklch(72% 0.012 227)",
+          "oklch(84% 0.008 227)",
+          "oklch(95% 0.003 227)"
+        ]
       }
     },
     "typographyMeta": {
@@ -527,7 +647,18 @@
         "purpose": "Code inside passages and answers."
       }
     },
-    "shadows": [],
+    "shadows": [
+      {
+        "name": "menu-light",
+        "value": "0 16px 40px -10px rgb(12 44 61 / 0.32), 0 2px 6px rgb(12 44 61 / 0.08)",
+        "purpose": "An open menu. Nothing else casts a shadow."
+      },
+      {
+        "name": "menu-dark",
+        "value": "0 18px 44px -10px rgb(0 0 0 / 0.75), 0 2px 6px rgb(0 0 0 / 0.35)",
+        "purpose": "The same menu in the dark theme."
+      }
+    ],
     "motion": [
       {
         "name": "chevron-turn",
@@ -538,6 +669,16 @@
         "name": "wait-fill",
         "value": "linear, lasting as long as the wait",
         "purpose": "Fills a small bar while a crawl worker waits."
+      },
+      {
+        "name": "control-state",
+        "value": "0.15s",
+        "purpose": "Background, border and press changes on controls. A press scales to 0.98."
+      },
+      {
+        "name": "menu-open",
+        "value": "opacity 0.16s, translate 0.16s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "An open menu fades in and drops 6px."
       }
     ],
     "breakpoints": [
@@ -562,15 +703,22 @@
       "refersTo": "search-field",
       "description": "The main search control, on the cloth cover.",
       "html": "<div class=\"ds-cover\"><form class=\"ds-field\"><input type=\"search\" aria-label=\"Search\" placeholder=\"A question, a name or an error\"><button type=\"button\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/></svg>Search</button></form></div>",
-      "css": ".ds-cover { background: var(--cloth); padding: 1rem; } .ds-field { display: flex; background: var(--sheet); color: var(--ink); border-radius: 6px; font-family: var(--sans); } .ds-field:focus-within { outline: 3px solid var(--marker); } .ds-field input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: inherit; font: 400 1.0625rem/1.55 var(--sans); padding: 0.75rem 1rem; appearance: none; } .ds-field input::placeholder { color: var(--soft); opacity: 1; } .ds-field button { display: flex; align-items: center; gap: 0.5rem; background: var(--marker); color: var(--marker-ink); font: 600 1rem/1.55 var(--sans); padding: 0 1.1rem; margin: 4px; border-radius: 4px; cursor: pointer; border: 0; } .ds-field button:hover { filter: brightness(0.94); } .ds-field button:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }"
+      "css": ".ds-cover { background: var(--cloth); padding: 1rem; } .ds-field { display: flex; background: var(--sheet); color: var(--ink); border-radius: 14px; font-family: var(--sans); } .ds-field:focus-within { outline: 3px solid var(--marker); } .ds-field input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: inherit; font: 400 1.0625rem/1.55 var(--sans); padding: 0.8125rem 1.125rem; appearance: none; } .ds-field input::placeholder { color: var(--soft); opacity: 1; } .ds-field button { display: flex; align-items: center; gap: 0.5rem; background: var(--marker); color: var(--marker-ink); font: 600 1rem/1.55 var(--sans); padding: 0 1.25rem; margin: 5px; border-radius: 10px; transition: filter 0.15s, scale 0.15s; cursor: pointer; border: 0; } .ds-field button:hover { filter: brightness(0.94); } .ds-field button:active { scale: 0.98; } .ds-field button:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }"
     },
     {
       "name": "Search Modes",
       "kind": "input",
       "refersTo": "mode-option",
-      "description": "Three joined options, one selected.",
+      "description": "Three options in one tray, one selected.",
       "html": "<div class=\"ds-cover\"><fieldset class=\"ds-modes\"><label><input type=\"radio\" name=\"ds-mode\" checked><span>Combined</span></label><label><input type=\"radio\" name=\"ds-mode\"><span>Keyword</span></label><label><input type=\"radio\" name=\"ds-mode\"><span>Meaning</span></label></fieldset></div>",
-      "css": ".ds-cover { background: var(--cloth); color: var(--cloth-ink); padding: 1rem; } .ds-modes { display: inline-flex; margin: 0; padding: 0; border: 1px solid var(--cloth-soft); border-radius: 6px; } .ds-modes label { position: relative; cursor: pointer; } .ds-modes input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .ds-modes span { display: block; padding: 0.55rem 0.9rem; font: 400 0.9375rem/1.55 var(--sans); border-radius: 5px; } .ds-modes label:hover span { background: var(--cloth-deep); } .ds-modes input:checked + span { background: var(--cloth-ink); color: #0c2c3d; font-weight: 600; } .ds-modes input:focus-visible + span { outline: 3px solid var(--marker); outline-offset: 2px; }"
+      "css": ".ds-cover { background: var(--cloth); color: var(--cloth-ink); padding: 1rem; } .ds-modes { display: inline-flex; gap: 2px; margin: 0; padding: 4px; border: 0; border-radius: 13px; background: var(--cloth-deep); } .ds-modes label { position: relative; cursor: pointer; } .ds-modes input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .ds-modes span { display: block; padding: 0.5rem 0.95rem; font: 400 0.9375rem/1.55 var(--sans); border-radius: 9px; color: var(--cloth-soft); transition: background-color 0.15s, color 0.15s; } .ds-modes label:hover span { color: var(--cloth-ink); } .ds-modes input:checked + span { background: var(--cloth-ink); color: #0c2c3d; font-weight: 600; } .ds-modes input:focus-visible + span { outline: 3px solid var(--marker); outline-offset: 2px; }"
+    },
+    {
+      "name": "Site Menu",
+      "kind": "input",
+      "description": "A real select on the cloth cover. Open, it is a floating sheet with a check mark, where the browser can style it.",
+      "html": "<div class=\"ds-cover\"><select class=\"ds-select\" aria-label=\"Site\"><option>All five sites</option><option>Go</option><option>Rust</option></select></div>",
+      "css": ".ds-cover { background: var(--cloth); padding: 1rem; } .ds-select { appearance: none; min-height: 2.95rem; padding: 0 2.4rem 0 1rem; border: 1px solid transparent; border-radius: 13px; background: var(--cloth-deep) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4cdd8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\") right 0.85rem center / 1rem no-repeat; color: var(--cloth-ink); font: 400 0.9375rem/1.4 var(--sans); cursor: pointer; transition: border-color 0.15s; } .ds-select:hover { border-color: var(--cloth-soft); } .ds-select:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; } @supports (appearance: base-select) { .ds-select { appearance: base-select; align-items: center; } .ds-select::picker-icon { display: none; } .ds-select::picker(select) { appearance: base-select; margin-block: 6px; padding: 6px; border: 1px solid var(--line); border-radius: 16px; background: var(--sheet); color: var(--ink); box-shadow: var(--float); } .ds-select option { align-items: center; gap: 1.5rem; min-height: 2.5rem; padding: 0 0.75rem; border-radius: 10px; } .ds-select option:is(:hover, :focus-visible) { background: var(--chosen); outline: 0; } .ds-select option:checked { font-weight: 600; } .ds-select option::checkmark { content: \"\"; order: 1; width: 1rem; height: 1rem; margin-left: auto; background: currentColor; mask: var(--tick) center / contain no-repeat; } }"
     },
     {
       "name": "Navigation",
@@ -578,7 +726,7 @@
       "refersTo": "nav-link",
       "description": "Links on the cover. The current page has a yellow underline.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Pages\"><a href=\"#\" aria-current=\"page\">Search</a><a href=\"#\">Crawl</a><a href=\"#\">How well it works</a></nav>",
-      "css": ".ds-nav { display: flex; gap: 0.25rem; background: var(--cloth); padding: 1rem; } .ds-nav a { color: var(--cloth-soft); text-decoration: none; padding: 0.6rem 0.75rem; font: 400 0.9375rem/1.55 var(--sans); border-radius: 4px; } .ds-nav a:hover { color: var(--cloth-ink); background: var(--cloth-deep); } .ds-nav a[aria-current] { color: var(--cloth-ink); font-weight: 600; text-decoration: underline 3px var(--marker); text-underline-offset: 0.45em; } .ds-nav a:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }"
+      "css": ".ds-nav { display: flex; gap: 0.25rem; background: var(--cloth); padding: 1rem; } .ds-nav a { color: var(--cloth-soft); text-decoration: none; padding: 0.6rem 0.75rem; font: 400 0.9375rem/1.55 var(--sans); border-radius: 10px; transition: background-color 0.15s, color 0.15s; } .ds-nav a:hover { color: var(--cloth-ink); background: var(--cloth-deep); } .ds-nav a[aria-current] { color: var(--cloth-ink); font-weight: 600; text-decoration: underline 3px var(--marker); text-underline-offset: 0.45em; } .ds-nav a:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }"
     },
     {
       "name": "Primary Button",
@@ -586,7 +734,7 @@
       "refersTo": "button-primary",
       "description": "The main action on paper.",
       "html": "<button type=\"button\" class=\"ds-primary\">Start the crawl</button>",
-      "css": ".ds-primary { background: var(--cloth); color: var(--cloth-ink); border: 1px solid var(--link); font: 600 1rem/1.55 var(--sans); padding: 0.65rem 1rem; border-radius: 6px; cursor: pointer; } .ds-primary:hover { background: var(--cloth-deep); } .ds-primary:focus-visible { outline: 3px solid var(--keyword); outline-offset: 2px; }"
+      "css": ".ds-primary { background: var(--action); color: var(--action-ink); border: 0; transition: background-color 0.15s, scale 0.15s; font: 600 1rem/1.55 var(--sans); padding: 0.7rem 1.25rem; border-radius: 12px; cursor: pointer; } .ds-primary:hover { background: var(--action-hover); } .ds-primary:active { scale: 0.98; } .ds-primary:focus-visible { outline: 3px solid var(--keyword); outline-offset: 2px; }"
     },
     {
       "name": "Plain Button",
@@ -594,7 +742,7 @@
       "refersTo": "button-plain",
       "description": "The second choice beside a primary button.",
       "html": "<button type=\"button\" class=\"ds-plain\">Start another crawl</button>",
-      "css": ".ds-plain { background: none; color: var(--ink); border: 1px solid var(--leader); font: 600 1rem/1.55 var(--sans); padding: 0.65rem 1rem; border-radius: 6px; cursor: pointer; } .ds-plain:hover { background: var(--chosen); } .ds-plain:focus-visible { outline: 3px solid var(--keyword); outline-offset: 2px; }"
+      "css": ".ds-plain { background: none; color: var(--ink); border: 1px solid var(--edge); transition: background-color 0.15s, scale 0.15s; font: 600 1rem/1.55 var(--sans); padding: 0.7rem 1.25rem; border-radius: 12px; cursor: pointer; } .ds-plain:hover { background: var(--chosen); } .ds-plain:active { scale: 0.98; } .ds-plain:focus-visible { outline: 3px solid var(--keyword); outline-offset: 2px; }"
     },
     {
       "name": "Index Entry",
@@ -609,7 +757,7 @@
       "refersTo": "rank-button-selected",
       "description": "Shows both ranks of a result and opens the explanation. Shown selected.",
       "html": "<button type=\"button\" class=\"ds-ranks\" aria-pressed=\"true\"><i class=\"ds-swatch ds-keyword\"></i><span>keyword</span><b>1</b><i class=\"ds-swatch ds-meaning\"></i><span>meaning</span><b>3</b></button>",
-      "css": ".ds-ranks { display: inline-flex; align-items: center; gap: 0.35rem; background: none; color: var(--ink); border: 1px solid transparent; border-radius: 4px; padding: 0.25rem 0.5rem; min-height: 2rem; font: 400 0.875rem/1.55 var(--sans); font-variant-numeric: tabular-nums; cursor: pointer; } .ds-ranks span { color: var(--soft); } .ds-ranks b { font-weight: 600; margin-right: 0.4rem; } .ds-ranks:hover { border-color: var(--leader); } .ds-ranks[aria-pressed=\"true\"] { background: var(--chosen); border-color: var(--leader); } .ds-swatch { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; } .ds-keyword { background: var(--keyword); } .ds-meaning { background: repeating-linear-gradient(135deg, var(--meaning) 0 3px, transparent 3px 5px); border: 1px solid var(--meaning); box-sizing: border-box; } .ds-ranks:focus-visible { outline: 3px solid var(--keyword); outline-offset: 2px; }"
+      "css": ".ds-ranks { display: inline-flex; align-items: center; gap: 0.35rem; background: none; color: var(--ink); border: 1px solid transparent; border-radius: 10px; padding: 0.25rem 0.65rem; min-height: 2.1rem; transition: background-color 0.15s, border-color 0.15s; font: 400 0.875rem/1.55 var(--sans); font-variant-numeric: tabular-nums; cursor: pointer; } .ds-ranks span { color: var(--soft); } .ds-ranks b { font-weight: 600; margin-right: 0.4rem; } .ds-ranks:hover { background: var(--chosen); } .ds-ranks[aria-pressed=\"true\"] { background: var(--chosen); border-color: var(--edge); } .ds-swatch { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; } .ds-keyword { background: var(--keyword); } .ds-meaning { background: repeating-linear-gradient(135deg, var(--meaning) 0 3px, transparent 3px 5px); border: 1px solid var(--meaning); box-sizing: border-box; } .ds-ranks:focus-visible { outline: 3px solid var(--keyword); outline-offset: 2px; }"
     },
     {
       "name": "Ranking Explanation",
@@ -617,7 +765,7 @@
       "refersTo": "panel",
       "description": "Takes a score apart with bars and a total.",
       "html": "<section class=\"ds-why\"><h3>Why this ranks first</h3><h4><i class=\"ds-swatch ds-keyword\"></i>Keyword<span>rank 1</span></h4><div class=\"ds-row\"><span>detect</span><i class=\"ds-bar ds-keyword\" style=\"width:52%\"></i><span>5.98</span></div><div class=\"ds-row\"><span>races</span><i class=\"ds-bar ds-keyword\" style=\"width:100%\"></i><span>11.43</span></div><div class=\"ds-sum\"><span>Keyword score</span><span>17.41</span></div><h4><i class=\"ds-swatch ds-meaning\"></i>Meaning<span>rank 1</span></h4><div class=\"ds-row\"><span>Similarity</span><i class=\"ds-bar ds-meaning\" style=\"width:75%\"></i><span>0.75</span></div></section>",
-      "css": ".ds-why { max-width: 24rem; background: var(--sheet); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem; font: 400 0.9375rem/1.55 var(--sans); font-variant-numeric: tabular-nums; } .ds-why h3 { font: 600 1.25rem/1.3 var(--serif); margin: 0 0 1rem; } .ds-why h4 { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; font-weight: 600; margin: 0 0 0.5rem; } .ds-why h4 span { margin-left: auto; } .ds-row { display: grid; grid-template-columns: 7.5rem 1fr 3rem; align-items: center; gap: 0.5rem; padding: 0.2rem 0; } .ds-row span:last-child { text-align: right; } .ds-bar { display: block; height: 0.75rem; border-radius: 0 3px 3px 0; min-width: 3px; } .ds-sum { display: flex; justify-content: space-between; border-top: 1px solid var(--leader); margin: 0.3rem 0 1.5rem; padding-top: 0.4rem; font-weight: 600; } .ds-swatch { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; } .ds-keyword { background: var(--keyword); } .ds-meaning { background: repeating-linear-gradient(135deg, var(--meaning) 0 3px, transparent 3px 5px); border: 1px solid var(--meaning); box-sizing: border-box; }"
+      "css": ".ds-why { max-width: 24rem; background: var(--sheet); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 1.35rem; font: 400 0.9375rem/1.55 var(--sans); font-variant-numeric: tabular-nums; } .ds-why h3 { font: 600 1.25rem/1.3 var(--serif); margin: 0 0 1rem; } .ds-why h4 { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; font-weight: 600; margin: 0 0 0.5rem; } .ds-why h4 span { margin-left: auto; } .ds-row { display: grid; grid-template-columns: 7.5rem 1fr 3rem; align-items: center; gap: 0.5rem; padding: 0.2rem 0; } .ds-row span:last-child { text-align: right; } .ds-bar { display: block; height: 0.75rem; border-radius: 0 3px 3px 0; min-width: 3px; } .ds-sum { display: flex; justify-content: space-between; border-top: 1px solid var(--leader); margin: 0.3rem 0 1.5rem; padding-top: 0.4rem; font-weight: 600; } .ds-swatch { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; } .ds-keyword { background: var(--keyword); } .ds-meaning { background: repeating-linear-gradient(135deg, var(--meaning) 0 3px, transparent 3px 5px); border: 1px solid var(--meaning); box-sizing: border-box; }"
     },
     {
       "name": "Citation",
@@ -625,7 +773,7 @@
       "refersTo": "citation",
       "description": "A numbered button in an answer that leads to its source.",
       "html": "<button type=\"button\" class=\"ds-cite\" aria-label=\"Source 2\">2</button>",
-      "css": ".ds-cite { font: 600 0.8125rem/1 var(--sans); font-variant-numeric: tabular-nums; background: var(--chosen); color: var(--link); border: 1px solid var(--leader); border-radius: 4px; min-width: 1.5rem; min-height: 1.5rem; cursor: pointer; } .ds-cite:hover { background: var(--marker); color: var(--marker-ink); } .ds-cite:focus-visible { outline: 3px solid var(--keyword); outline-offset: 2px; }"
+      "css": ".ds-cite { font: 600 0.8125rem/1 var(--sans); font-variant-numeric: tabular-nums; background: var(--chosen); color: var(--link); border: 0; border-radius: 7px; min-width: 1.5rem; min-height: 1.5rem; cursor: pointer; } .ds-cite:hover { background: var(--marker); color: var(--marker-ink); } .ds-cite:focus-visible { outline: 3px solid var(--keyword); outline-offset: 2px; }"
     }
   ],
   "narrative": {
@@ -637,7 +785,7 @@
       "Dotted leaders between a name and its value.",
       "One highlighter yellow.",
       "Solid blue for keyword and striped plum for meaning.",
-      "Flat surfaces with thin borders and small corners."
+      "Flat surfaces with thin borders and soft corners."
     ],
     "rules": [
       {
@@ -667,7 +815,7 @@
       },
       {
         "name": "The Flat Page Rule",
-        "body": "Separate surfaces with tone and a 1px border, never with a drop shadow.",
+        "body": "Separate surfaces with tone and a 1px border, never with a drop shadow. Only an open menu casts one, because it floats above the page for a moment.",
         "section": "elevation"
       }
     ],
@@ -681,7 +829,7 @@
       "Do give every drawing, such as the crawl map, an equivalent in words."
     ],
     "donts": [
-      "Don't use drop shadows to lift panels or buttons.",
+      "Don't use drop shadows to lift panels or buttons. Open menus are the one exception.",
       "Don't use yellow for text on paper. Put dark text on yellow instead.",
       "Don't use the striped pattern for anything except meaning search.",
       "Don't rely on color alone to tell two methods apart.",

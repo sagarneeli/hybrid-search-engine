@@ -18,6 +18,10 @@ colors:
   soft: "#4a5b67"
   line: "#c4d1d8"
   leader: "#8ea3af"
+  edge: "#7d909c"
+  action: "#123a4f"
+  action-ink: "#eef6f8"
+  action-hover: "#0c2c3d"
   cloth-dark: "#0f3041"
   cloth-deep-dark: "#0a2230"
   cloth-ink-dark: "#e9f2f5"
@@ -34,6 +38,10 @@ colors:
   soft-dark: "#9fb1bc"
   line-dark: "#2b3c47"
   leader-dark: "#5d7280"
+  edge-dark: "#647a88"
+  action-dark: "#cfe3ec"
+  action-ink-dark: "#0c2230"
+  action-hover-dark: "#e6f1f6"
 typography:
   display:
     fontFamily: "STIX Two Text Variable, STIX Two Text, Georgia, serif"
@@ -113,9 +121,10 @@ components:
     backgroundColor: "{colors.cloth-deep}"
     textColor: "{colors.cloth-soft}"
     typography: "{typography.control}"
-    padding: "0.55rem 0.9rem"
+    padding: "0.5rem 0.95rem"
   mode-option-hover:
     backgroundColor: "{colors.cloth-deep}"
+    textColor: "{colors.cloth-ink}"
   mode-option-selected:
     backgroundColor: "{colors.cloth-ink}"
     textColor: "{colors.cloth-deep}"
@@ -128,12 +137,12 @@ components:
     backgroundColor: "{colors.cloth-deep}"
     textColor: "{colors.cloth-ink}"
   button-primary:
-    backgroundColor: "{colors.cloth}"
-    textColor: "{colors.cloth-ink}"
+    backgroundColor: "{colors.action}"
+    textColor: "{colors.action-ink}"
     rounded: "{rounded.md}"
     padding: "0.7rem 1.25rem"
   button-primary-hover:
-    backgroundColor: "{colors.cloth-deep}"
+    backgroundColor: "{colors.action-hover}"
   button-plain:
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
@@ -148,7 +157,7 @@ components:
     backgroundColor: "{colors.chosen}"
     typography: "{typography.label}"
     rounded: "{rounded.sm}"
-    padding: "0.25rem 0.5rem"
+    padding: "0.25rem 0.65rem"
   citation:
     backgroundColor: "{colors.chosen}"
     textColor: "{colors.link}"
@@ -177,16 +186,17 @@ Light and dark are two versions of the same book. The dark theme turns the paper
 - Dotted leaders between a name and its value.
 - One highlighter yellow.
 - Solid blue for keyword and striped plum for meaning.
-- Flat surfaces with thin borders and small corners.
+- Flat surfaces with thin borders and soft corners.
 
 ## Colors
 
 Cool petrol, paper and ink, with one bright highlighter and two colors reserved for data. Values are in the frontmatter. Each color has a light value and a partner ending in `-dark`. Component entries name the light value, and the dark theme swaps in the partner.
 
 ### Primary
-- **Petrol Cloth** (`cloth`): the cover on every page, and the main button on paper.
-- **Deep Cloth** (`cloth-deep`): hover on cloth, and the text of the selected search mode.
-- **Cloth Ink** and **Faded Cloth Ink** (`cloth-ink`, `cloth-soft`): main and secondary text on cloth. The faded ink also draws control borders there.
+- **Petrol Cloth** (`cloth`): the cover on every page.
+- **Deep Cloth** (`cloth-deep`): the search mode tray and the site menu, and hover on navigation links.
+- **Action** (`action`, `action-ink`, `action-hover`): the main button on paper. It is petrol in the light theme and pale in the dark theme, so it stands out in both.
+- **Cloth Ink** and **Faded Cloth Ink** (`cloth-ink`, `cloth-soft`): main and secondary text on cloth. The faded ink also edges the site menu on hover.
 
 ### Secondary
 - **Highlighter** (`marker`, with `marker-ink` for text on it): the search button, the line under the current page, matched words, key sentences, text selection and the focus ring on cloth. Index entries and citations turn yellow on hover.
@@ -203,6 +213,7 @@ Cool petrol, paper and ink, with one bright highlighter and two colors reserved 
 - **Index Blue** (`link`): links, result titles, index letters and the dots on the crawl map.
 - **Hairline** (`line`): panel borders and the rules between entries.
 - **Leader Gray** (`leader`): dotted leaders and the rule above a total. Too faint to mark the edge of a control.
+- **Edge Gray** (`edge`): the border of plain buttons and of the chosen rank button.
 
 ### Named Rules
 **The One Highlighter Rule.** Yellow is the only bright accent. It marks a match, the current page, the search action, or the thing being pointed at. It is never decoration.
